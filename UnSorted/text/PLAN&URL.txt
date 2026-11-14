@@ -1,0 +1,423 @@
+https://www.geeksforgeeks.org/c-plus-plus/?ref=ghm
+
+1. Basic Programming:--
+
+
+	1.1 Basic syntax and semantics of a higher-level language:-
+
+		1- https://youtu.be/S3nx34WFXjI?si=jUv08ZWPmGxPXhhu
+
+		Note: if you on windows there is better&easy way to download GCC is with wsl
+			https://code.visualstudio.com/docs/cpp/config-wsl
+
+
+	1.2 Variables, types, expressions, and assignment:-
+
+		1-Variables:
+
+			Variables- https://youtu.be/4psGUiKacPQ?si=8eIPX0BIqb9Ni7q8
+			const- https://youtu.be/MwQEaCsS6UM?si=9SriQAYxmNMvtoS5
+
+		2-Data_types:
+
+			data_types- https://youtu.be/4psGUiKacPQ?si=8eIPX0BIqb9Ni7q8
+
+
+		3-math_operators.
+
+			operators- https://youtu.be/6am27D60i84?si=V27LRfXBOa-vyPMw
+			useful_math- https://youtu.be/LXq3OhajeeU?si=ItH_zGATZOntSkMz
+
+		4-combining_operators.
+
+			combining- <=>
+
+	1.3 Simple Input-Output, Conditional, and Iterative Control Structures:-
+
+		1-Simple_IO.
+
+			input- https://youtu.be/imiIhu9u670?si=QzvnxMo-6BH43NXN
+
+		2-if_Conditional.
+
+			if_Conditional- https://youtu.be/kO3eEn_hgQc?si=4SYJi1B2JgFxTUK2
+			switch- https://youtu.be/Bx9b12FCF5o?si=Q12nY73GWcmx8gak
+			ternary- https://youtu.be/dWsjatPhWHQ?si=koFluJxK4kho9z1B
+
+		3-Logical_operators.
+
+			Logical_operators- https://youtu.be/UiF-QgCBOhM?si=EY6sC0JvJ6ivmNTC
+
+		4-for_loops.
+
+			for_loops- https://youtu.be/gP22X_ykkxI?si=nw1-6t9nLrU7-bEr
+			break,continue- https://youtu.be/D2aQITtBhMM?si=K7q-vfK2EdyzxXT9
+
+		5-while_loops.
+
+			while_loops- https://youtu.be/XCxHhfJq1LU?si=gyBm5NHcxHf1gn_W
+			do_while- https://youtu.be/3xcXse7DK5s?si=q07mVdTxc8ng8Y1T
+
+		6-pointers.
+
+			memory_addres- https://youtu.be/sHD7r6HWFc4?si=PFlBeg30huOn8t0v
+			pointer- https://youtu.be/slzcWKWCMBg?si=nHTB4mltDts_HYPw
+			nullptr- https://youtu.be/yKT_Rwx4lsQ?si=BUmdgpZcLkwatHyf
+
+	1.4 Functions and Parameter Passing:-
+
+		1-Functions.
+
+			functions- https://youtu.be/6SnxFx9aRps?si=ZcATt5Y3ZbHkxz_e
+			return- https://youtu.be/d89IvsCh__E?si=Lu1gPphO2c5UqSVp
+			overloaded- https://youtu.be/LZd5LhfnYsk?si=D-IXxvdiegMheCka
+			pass- https://youtu.be/ao0I1ViVV6U?si=6CvBRlB7hugU6rjx
+			const - https://youtu.be/5wDXnZ2vOGY?si=I6tTJY1J6woSHNQ4
+			templates- https://youtu.be/spZd2rNtze8?si=EDdvcJTzn5sBbzOn
+
+		2-Scope.
+
+			Scope- https://youtu.be/Q7ZFHAO-oxI?si=gCc5oqRMtNvlyDp1
+
+		3-Note: in this file you can add sections for functions.
+					Example: functions return, functions call, functions Parameter.
+
+	1.5 Object Oriented Programming:-
+		
+		1-OOP.
+
+			oop- https://www.geeksforgeeks.org/object-oriented-programming-in-cpp/
+			oop- https://www.geeksforgeeks.org/c-classes-and-objects/
+			access- https://www.geeksforgeeks.org/access-modifiers-in-c/
+			friend- https://www.geeksforgeeks.org/friend-class-function-cpp/
+			constructors- https://www.geeksforgeeks.org/constructors-c/
+			Destructors- https://www.geeksforgeeks.org/destructors-c/
+
+		2-Inheritance.
+
+		3-Abstraction.
+
+		4-Encapsulation.
+
+		5-Polymorphism.
+
+	1.6 Useful things in 'your lange':-
+
+		In this folder you add useful things you see i programmings.
+
+			namespace- https://youtu.be/2lcIKzFHjSM?si=43jIxc6tZHJ6mSqA
+			typedef- https://youtu.be/7TJ7Z1-V_24?si=GqQtwWJ04CLo1DBl
+			type_conversion- https://youtu.be/Fj9HjbqHto8?si=eKeFvl6JA4v_BKJO
+			random- https://youtu.be/bYEdLCWJeHA?si=onkYQHkwGydoCwVB //there is no fill for this.
+			size- https://youtu.be/1_YDHY_34Bg?si=ukK9x1U_HcALp_Co
+			enums- https://youtu.be/Fqn4pSRH6Ec?si=lASQEAuuTeqF6sMV
+			storage_class-https://www.geeksforgeeks.org/storage-classes-in-c-with-examples/
+
+
+2. Data structures:--
+
+	Note: any think in here have (&operators) after the name.
+
+	2.1 Variables, arrays, matrices:-
+		
+		1- struct.
+
+			struct- https://youtu.be/ObUUe9ujYoY?si=9b2xba3EJWoTV3lL
+		 
+		2- Unions.
+
+			Unions-
+		
+		3- enums.
+		
+		4- Arrays.
+
+			array- https://youtu.be/QFrJQq6Iox8?si=CTCEVSDQlmxKSjOT
+			size- https://youtu.be/1_YDHY_34Bg?si=ukK9x1U_HcALp_Co
+			print - https://youtu.be/a4P4ial8OgQ?si=Up_JRsMgNshRt3V6
+			foreach- https://youtu.be/qnEUB25TRaY?si=acC-iBn4ezbuGaP9
+			pass functions- https://youtu.be/VQSroKMqISE?si=KM55kS6dvq2b_d18
+			search- https://youtu.be/a6V4QQs5m3E?si=4V1-vqXNNrac4uth
+			sort- https://youtu.be/kOEOqehNCQg?si=ILwyBrK6m_t9I6t3
+			fill- https ://youtu.be/xFMnQhkjq1Q?si=oVHfsnfhJHLSu1r3
+			dimensional- https://youtu.be/fINt-nzR-o8?si=labvf1aDShqOJCt6
+
+		5- oop.
+
+		6- Matrices.
+		
+		7- Vectors.
+			https://www.geeksforgeeks.org/vector-in-cpp-stl/
+
+	2.2 Strings:-
+
+		string- https://www.geeksforgeeks.org/strings-in-cpp/
+		useful_functions- https://cplusplus.com/reference/string/string/
+
+		
+
+	2.3 Stack, Queue:-
+
+		1-Stack(LIFO).
+
+		2-Queue(FIFO).
+
+	2.4 Using library data structures: maps, sets, priority queues:-
+
+		1-Maps.
+
+		2-Sets.
+
+		3-Priority_queues.
+
+	2.5 Double ended queue:-
+
+		1- Double ended queue.
+		
+	2.6 Linked lists:-
+
+		1-Introduction_to_linked_lists.
+
+		2-Types_of_linked_lists.
+
+		3-Operations_on_linked_lists.
+
+	2.7 Advanced use of library data structures (using custom data types as keys,
+		binary search on sets and maps, lower and upper bounds):-
+
+		1-Custom_data_types_as_keys_in_(maps&sets).
+
+		2-Binary_search_techniques_on(maps&sets).
+
+		3-Lower_and_upper_bounds_in_data_structures.
+
+	2.8 Sparse tables:-
+
+		1-Introduction_to_sparse_tables_and_their_use_cases
+
+		2-Operations_and_applications_of_sparse_tables.
+
+	2.9 Segment trees:-
+
+		1-Understanding_segment_trees_and_their_structure.
+
+		2-Operations_on_segment_trees_(query&update).
+
+		3-Applications_of_segment_trees_(range_queries).
+
+	2.10 Disjoint set union:-
+
+		1-Introduction_to_disjoint_set_data_structure.
+
+		2-Union_and_find_operations_on_disjoint_sets.
+
+	2.11 Advanced variants of segment trees (two- and three-dimensional,
+		lazy propagation, implicit, persistent):-
+
+		1-Two-_and_three-dimensional_segment_trees.
+
+		2-Lazy_propagation_techniques_in_segment_trees.
+
+		3-Implicit_and_persistent_segment_trees.
+
+	2.12 Lowest common ancestor:-
+
+		1-Explanation_and_uses_of_lowest_common_ancestor_in_trees.
+
+		2-Algorithms_to_find_the_lowest_common_ancestor.
+
+	2.13 Trees:-
+
+		1-Types_of_trees_(binary_trees&n-ary_trees&balanced_trees).
+
+		2-Tree_traversal_techniques_(in-order&pre-order&post-order).
+
+	2.14 Balanced binary search trees (no matter which one: treap / splay tree / skip lists / ...):-
+
+		1-Introduction_to_balanced_BSTs.
+
+		2-Various_types_of_balanced_trees_(treap,_splay_tree,_skip_lists).
+
+		3-Operations_and_advantages_of_balanced_BSTs.
+
+
+3. Elementary optimization techniques:--
+
+		3.1	Analytic formulas instead of computation (e.g., sum of first n positive integers):-
+
+		3.2	Incremental computation:-
+
+		3.3	Prefix sums:-
+
+		3.4	Linear search cut offs:-
+
+		3.5	Two pointer technique:-
+
+
+4. Sorting:--
+
+		4.1	Sorting by calling library functions
+
+		4.2	Counting sort
+
+
+5. Greedy algorithms:--
+
+		5.1	Simple greedy algorithm examples:-
+
+		5.2	Exchange argument:-
+
+
+6. Recursion:--
+
+		6.1	Simple examples:-
+
+		6.2	Backtracking:-
+
+		6.3	Enumeration and construction of combinatorial objects 
+			(subsets, permutations, combinations, variations, ...):-
+
+
+7. Divide and conquer:--
+
+		7.1	Simple examples:-
+
+		7.2	Merge sort:-
+
+
+8. Math basics:--
+
+		8.1	Exponent:-
+
+		8.2	Radicals:-
+
+		8.3	Factorial:-
+
+		8.4	Summation:-
+
+
+9. Representations of numbers:-
+
+		9.1	Numeric systems, binary numbers:-
+
+		9.2	Bitwise operations:-
+
+		9.3	Floating point numbers:-
+
+
+10. Math, algebra:--
+
+		10.1  Sieve of Eratosthenes:-
+
+		10.2  Greatest Common Divisor, Least Common Multiple, Euclid's algorithm:-
+
+		10.3  Primality testing and factoring in O(sqrt(N)):-
+
+		10.4  Two-Dimensional matrix and operations on it:-
+
+		10.5  Fast exponentiation (by repeated squaring):-
+
+		10.6  Inclusion-exclusion principle:-
+
+		10.7  Game theory basics:-
+
+
+11. Basic statistic:--
+
+		11.1  Mean, median, mode:-
+
+		11.2  Variance:-
+
+		11.3  covariance:-
+
+
+12. Geometry:-
+
+		12.1  Representing elementary geometric objects in a plane 
+			(points, line segments, lines, circles):-
+
+		12.2  Pythagorean theorem, distances:-
+
+		12.3  Vectors, vector and scalar product:-
+
+		12.4  Testing for parallel or orthogonal lines, collinear points, 
+			point triplet orientations:-
+
+		12.5  Polygon area:-
+
+		12.6  Computing intersections of lines:-
+		
+		12.7  Point in polygon test, winding number:-
+
+		12.8  Sweep line technique:-
+
+
+13. Dynamic programming:--
+
+		13.1  Combinatorial counting problems:-
+
+		13.2  Optimization problems (knapsack problem, longest increasing sequence,
+			longest common sequence, ...):-
+
+		13.3  Dynamic programming on a tree:-
+
+		13.4  Dynamic programming with bitmasks:-
+
+
+14. Graph representations, graph search algorithms:--
+
+		14.1  Binary search on sorted array:-
+
+		14.2  Binary search "on answer":-
+
+		14.3  Depth First Search:-
+
+		14.4  Breadth First Search:-
+
+		14.5  Adversarial Search:-
+
+		14.6  Representing graphs as adjacency matrices:-
+
+		14.7  Representing graphs as adjacency lists:-
+
+		14.8  Simple applications of search (connected components,
+			cycle finding, single source shortest paths in unweighted graphs):-
+
+		14.9  Topological sorting:-
+
+		14.10  Dijkstra's algorithm:-
+
+		14.11  Euler cycle:-
+
+		14.12  Maximum bipartite matching:-
+
+		14.13  Strongly connected components:-
+
+		14.14  Minimum cost spanning tree (Prim's algorithm, Kruskal's algorithm):-
+
+		14.15  Doubly connected components, cut vertices, bridges:-
+
+		14.16  Bellman-Ford algorithm:-
+
+		14.17  Floyd-Warshall algorithm:-
+
+
+15. Classification:--
+
+		15.1  Linear regression:-
+
+		15.2  Decision trees:-
+
+		15.3  k-nearest-neighbors algorithm:-
+
+		15.4  k-means:-
+
+
+16. Reinforcement Learning:--
+
+		16.1  Q-learning and the Bellman Equation:-
+
+		16.2  Optional: probabilities and conditional probabilities:-
+
+		16.3  Optional: random walks and Markov chains​:-
+

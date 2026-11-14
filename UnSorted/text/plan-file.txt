@@ -1,0 +1,346 @@
+1. Basic Programming:--
+
+
+	1.1 Basic syntax and semantics of a higher-level language:-
+	
+		I send all the file you need to write.
+
+	1.2 Variables, types, expressions, and assignment:-
+
+		1-Variables.
+
+		2-Data_types.
+
+		3-math_operators.
+
+		4-combining_operators.
+
+	1.3 Simple Input-Output, Conditional, and Iterative Control Structures:-
+
+		1-Simple_IO.
+
+		2-if_Conditional.
+
+		3-Logical_operators.
+
+		4-for_loops.
+
+		5-while_loops.
+
+		6-pointers.
+
+	1.4 Functions and Parameter Passing:-
+
+		1-Functions.
+
+		2-Scope.
+
+		3-Note: in this file you can add sections for functions.
+					Example: fun return, fun call, fun Parameter.
+
+	1.5 Object Oriented Programming:-
+		
+		1-OOP.
+
+		2-Inheritance.
+
+		3-Abstraction.
+
+		4-Encapsulation.
+
+		5-Polymorphism.
+
+	1.6 Useful things in 'your lange':-
+
+		In this folder you add useful things you see i programmings.
+
+
+2. Data structures:--
+
+	Note: any think in here have (&operators) after the name.
+
+	2.1 Variables, arrays, matrices:-
+		
+		1-Variables(struct&operators).
+
+		2-Arrays.
+
+		3-Matrices.
+		
+		4-Vectors.
+
+	2.2 Strings:-
+
+		1-String_Declaration&Manipulation.
+
+		2-String_Comparison&Searching.
+
+		3-Common_String_Operations&Algorithms.
+
+	2.3 Stack, Queue:-
+
+		1-Stack(LIFO).
+
+		2-Queue(FIFO).
+
+	2.4 Using library data structures: maps, sets, priority queues:-
+
+		1-Maps.
+
+		2-Sets.
+
+		3-Priority_queues.
+
+	2.5 Double ended queue:-
+
+		1-dequeue(Double_queue).
+
+		2-enqueue(enden_queue).
+
+	2.6 Linked lists:-
+
+		1-Introduction_to_linked_lists.
+
+		2-Types_of_linked_lists.
+
+		3-Operations_on_linked_lists.
+
+	2.7 Advanced use of library data structures (using custom data types as keys,
+		binary search on sets and maps, lower and upper bounds):-
+
+		1-Custom_data_types_as_keys_in_(maps&sets).
+
+		2-Binary_search_techniques_on(maps&sets).
+
+		3-Lower_and_upper_bounds_in_data_structures.
+
+	2.8 Sparse tables:-
+
+		1-Introduction_to_sparse_tables_and_their_use_cases
+
+		2-Operations_and_applications_of_sparse_tables.
+
+	2.9 Segment trees:-
+
+		1-Understanding_segment_trees_and_their_structure.
+
+		2-Operations_on_segment_trees_(query&update).
+
+		3-Applications_of_segment_trees_(range_queries).
+
+	2.10 Disjoint set union:-
+
+		1-Introduction_to_disjoint_set_data_structure.
+
+		2-Union_and_find_operations_on_disjoint_sets.
+
+	2.11 Advanced variants of segment trees (two- and three-dimensional,
+		lazy propagation, implicit, persistent):-
+
+		1-Two-_and_three-dimensional_segment_trees.
+
+		2-Lazy_propagation_techniques_in_segment_trees.
+
+		3-Implicit_and_persistent_segment_trees.
+
+	2.12 Lowest common ancestor:-
+
+		1-Explanation_and_uses_of_lowest_common_ancestor_in_trees.
+
+		2-Algorithms_to_find_the_lowest_common_ancestor.
+
+	2.13 Trees:-
+
+		1-Types_of_trees_(binary_trees&n-ary_trees&balanced_trees).
+
+		2-Tree_traversal_techniques_(in-order&pre-order&post-order).
+
+	2.14 Balanced binary search trees (no matter which one: treap / splay tree / skip lists / ...):-
+
+		1-Introduction_to_balanced_BSTs.
+
+		2-Various_types_of_balanced_trees_(treap,_splay_tree,_skip_lists).
+
+		3-Operations_and_advantages_of_balanced_BSTs.
+
+
+3. Elementary optimization techniques:--
+
+		3.1	Analytic formulas instead of computation (e.g., sum of first n positive integers):-
+
+		3.2	Incremental computation:-
+
+		3.3	Prefix sums:-
+
+		3.4	Linear search cut offs:-
+
+		3.5	Two pointer technique:-
+
+
+4. Sorting:--
+
+		4.1	Sorting by calling library functions
+
+		4.2	Counting sort
+
+
+5. Greedy algorithms:--
+
+		5.1	Simple greedy algorithm examples:-
+
+		5.2	Exchange argument:-
+
+
+6. Recursion:--
+
+		6.1	Simple examples:-
+
+		6.2	Backtracking:-
+
+		6.3	Enumeration and construction of combinatorial objects 
+			(subsets, permutations, combinations, variations, ...):-
+
+
+7. Divide and conquer:--
+
+		7.1	Simple examples:-
+
+		7.2	Merge sort:-
+
+
+8. Math basics:--
+
+		8.1	Exponent:-
+
+		8.2	Radicals:-
+
+		8.3	Factorial:-
+
+		8.4	Summation:-
+
+
+9. Representations of numbers:-
+
+		9.1	Numeric systems, binary numbers:-
+
+		9.2	Bitwise operations:-
+
+		9.3	Floating point numbers:-
+
+
+10. Math, algebra:--
+
+		10.1  Sieve of Eratosthenes:-
+
+		10.2  Greatest Common Divisor, Least Common Multiple, Euclid's algorithm:-
+
+		10.3  Primality testing and factoring in O(sqrt(N)):-
+
+		10.4  Two-Dimensional matrix and operations on it:-
+
+		10.5  Fast exponentiation (by repeated squaring):-
+
+		10.6  Inclusion-exclusion principle:-
+
+		10.7  Game theory basics:-
+
+
+11. Basic statistic:--
+
+		11.1  Mean, median, mode:-
+
+		11.2  Variance:-
+
+		11.3  covariance:-
+
+
+12. Geometry:-
+
+		12.1  Representing elementary geometric objects in a plane 
+			(points, line segments, lines, circles):-
+
+		12.2  Pythagorean theorem, distances:-
+
+		12.3  Vectors, vector and scalar product:-
+
+		12.4  Testing for parallel or orthogonal lines, collinear points, 
+			point triplet orientations:-
+
+		12.5  Polygon area:-
+
+		12.6  Computing intersections of lines:-
+		
+		12.7  Point in polygon test, winding number:-
+
+		12.8  Sweep line technique:-
+
+
+13. Dynamic programming:--
+
+		13.1  Combinatorial counting problems:-
+
+		13.2  Optimization problems (knapsack problem, longest increasing sequence,
+			longest common sequence, ...):-
+
+		13.3  Dynamic programming on a tree:-
+
+		13.4  Dynamic programming with bitmasks:-
+
+
+14. Graph representations, graph search algorithms:--
+
+		14.1  Binary search on sorted array:-
+
+		14.2  Binary search "on answer":-
+
+		14.3  Depth First Search:-
+
+		14.4  Breadth First Search:-
+
+		14.5  Adversarial Search:-
+
+		14.6  Representing graphs as adjacency matrices:-
+
+		14.7  Representing graphs as adjacency lists:-
+
+		14.8  Simple applications of search (connected components,
+			cycle finding, single source shortest paths in unweighted graphs):-
+
+		14.9  Topological sorting:-
+
+		14.10  Dijkstra's algorithm:-
+
+		14.11  Euler cycle:-
+
+		14.12  Maximum bipartite matching:-
+
+		14.13  Strongly connected components:-
+
+		14.14  Minimum cost spanning tree (Prim's algorithm, Kruskal's algorithm):-
+
+		14.15  Doubly connected components, cut vertices, bridges:-
+
+		14.16  Bellman-Ford algorithm:-
+
+		14.17  Floyd-Warshall algorithm:-
+
+
+15. Classification:--
+
+		15.1  Linear regression:-
+
+		15.2  Decision trees:-
+
+		15.3  k-nearest-neighbors algorithm:-
+
+		15.4  k-means:-
+
+
+16. Reinforcement Learning:--
+
+		16.1  Q-learning and the Bellman Equation:-
+
+		16.2  Optional: probabilities and conditional probabilities:-
+
+		16.3  Optional: random walks and Markov chains​:-
+
