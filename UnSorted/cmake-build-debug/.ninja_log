@@ -1,8 +1,0 @@
-# ninja log v5
-12	4563	7222585782869114	CMakeFiles/AIHKA_CPP.dir/1-Basic_Programming/2-Variables,_Types,_Expressions,_and_Assignment/3-operators.c++.obj	9efbbe29847269b5
-17	4579	7222585783242614	CMakeFiles/AIHKA_CPP.dir/1-Basic_Programming/4-Functions_and_Parameter_Passing/2-Functions_void.cpp.obj	a5620198612551df
-3	4588	7222585783273562	CMakeFiles/AIHKA_CPP.dir/1-Basic_Programming/2-Variables,_Types,_Expressions,_and_Assignment/2-data_types.cpp.obj	ef3cd32a3fb5853f
-4589	5304	7222585790658821	CMakeFiles/AIHKA_CPP.dir/Test_Folder/test.c.obj	7dcd5bd0716b1a59
-4580	7553	7222585813010049	CMakeFiles/AIHKA_CPP.dir/1-Basic_Programming/3-Simple_Input_Output,_Conditional_and_Iterative_Control_Structures/1-Simple_IO.cc.obj	9d2266a3706d2934
-4570	7582	7222585813455512	CMakeFiles/AIHKA_CPP.dir/1-Basic_Programming/4-Functions_and_Parameter_Passing/1-Functions.cpp.obj	a4eac68524016b7d
-5304	7833	7222585815149422	CMakeFiles/AIHKA_CPP.dir/1-Basic_Programming/4-Functions_and_Parameter_Passing/5-Functions_overloaded.cpp.obj	bbc306c1a24b94be

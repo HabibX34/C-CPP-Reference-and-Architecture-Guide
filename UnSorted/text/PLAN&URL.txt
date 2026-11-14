@@ -28,9 +28,9 @@ https://www.geeksforgeeks.org/c-plus-plus/?ref=ghm
 			operators- https://youtu.be/6am27D60i84?si=V27LRfXBOa-vyPMw
 			useful_math- https://youtu.be/LXq3OhajeeU?si=ItH_zGATZOntSkMz
 
-		4-combining_operators.
+		4-compare_operators.
 
-			combining- <=>
+			compare- <=>
 
 	1.3 Simple Input-Output, Conditional, and Iterative Control Structures:-
 
@@ -101,7 +101,7 @@ https://www.geeksforgeeks.org/c-plus-plus/?ref=ghm
 
 		5-Polymorphism.
 
-	1.6 Useful things in 'your lange':-
+	1.6 Useful things in 'your lange':-``````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````                                                                                                                     `   
 
 		In this folder you add useful things you see i programmings.
 
@@ -153,8 +153,6 @@ https://www.geeksforgeeks.org/c-plus-plus/?ref=ghm
 
 		string- https://www.geeksforgeeks.org/strings-in-cpp/
 		useful_functions- https://cplusplus.com/reference/string/string/
-
-		
 
 	2.3 Stack, Queue:-
 

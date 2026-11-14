@@ -19,6 +19,5 @@ int main(){
         std::cout << " -> " << *(P + i);
     }std::cout << std::endl;
     
-    std::priority_queue<int,
     return 0;
 }

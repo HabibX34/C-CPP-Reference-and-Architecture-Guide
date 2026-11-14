@@ -57,5 +57,8 @@ int main() {
 
     /// ceil(k) returns k+1 without the decimal part (11)
     std::cout << ceil(k) << std::endl;
+
+    /// round(k)
+    std::cout << round(k) << std::endl;
     return 0;
 }
