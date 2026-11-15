@@ -1,0 +1,36 @@
+{
+  "better-comments.multilineComments": true,
+  "better-comments.highlightPlainText": false,
+  "better-comments.tags": [
+    {
+      "tag": "!",
+      "color": {
+        "id": "editorInfo.foreground"
+      },
+      "bold": true,
+      "strikethrough": false,
+      "underline": false,
+      "italic": false
+    },
+    {
+      "tag": "/",
+      "color": {
+        "id": "editor.foreground"
+      },
+      "bold": false,
+      "strikethrough": false,
+      "underline": false,
+      "italic": false
+    },
+    {
+      "tag": "#",
+      "color": {
+        "id": "charts.green"
+      },
+      "bold": true,
+      "strikethrough": false,
+      "underline": false,
+      "italic": false
+    }
+  ]
+}

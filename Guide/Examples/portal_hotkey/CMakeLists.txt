@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(reference_portal LANGUAGES CXX)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 CONFIG REQUIRED COMPONENTS Core DBus)
+add_executable(portal_demo main.cpp)
+target_compile_features(portal_demo PRIVATE cxx_std_20)
+target_link_libraries(portal_demo PRIVATE Qt6::Core Qt6::DBus)
