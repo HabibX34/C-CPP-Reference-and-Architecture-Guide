@@ -607,3 +607,27 @@ cmake --build build --config Release
 ./build/gpu_demo vulkan .
 # macOS: build and run ./build/gpu_demo metal . using demo.metal.
 ```
+
+## Programs in indexed folders
+
+Every entry in domains 2–7 also has a complete listing in its own ID folder, with required local helper headers and shader sources alongside it. These programs use the same platform and SDK options as the maintained workflows above. Their target names follow the index: `guide_7_02_03` is the `cudaMalloc` entry.
+
+```sh
+# Configure all available entry programs (the default).
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+
+# Select one later-domain entry, keeping the common foundations and workflows available.
+cmake -S . -B build-one -DGUIDE_INDEX_ID=7.01.05
+cmake --build build-one --target guide_7_01_05
+
+# A CUDA entry also requires the CUDA toolkit, cuBLAS and an NVIDIA GPU to run.
+cmake -S . -B build-cuda -DGUIDE_INDEX_ID=7.02.03 -DGUIDE_BUILD_CUDA=ON
+cmake --build build-cuda --target guide_7_02_03
+```
+
+Use `-DGUIDE_BUILD_INDEX_EXAMPLES=OFF` to build only the foundations and the 38 maintained workflows. Requesting an unavailable `GUIDE_INDEX_ID` produces a configuration error with the required platform/SDK guidance. Linux-only epoll and macOS/BSD kqueue targets are selected by the host rather than silently testing a different OS branch.
+
+The PowerShell and POSIX-startup `Example.cpp` programs display their exact native script companions. They do not run an installer during CTest. Run `Example.ps1` or `Example.sh` with the arguments documented above to study the shell behavior. A `Set-Alias` session example is enabled explicitly with `-SessionAlias`; dot-source it to retain the alias in the current shell.
+
+Three additional CPU programs isolate rectangular matrix multiplication, numerically stable softmax and every two-chunk SSE split point. Their targets are `guide_extra_rectangular_matmul`, `guide_extra_stable_softmax` and `guide_extra_fragmented_sse`.

@@ -18,7 +18,7 @@ shell_quote() {
     printf '%s' "$1" | sed "s/'/'\\\\''/g"
     printf "'"
 }
-render() {
+ShellFunctionWriter() {
     awk '
     $0 == "# BEGIN CCREF SHORTCUTS" {
         if (inside || seen++) { bad = 1; exit }
@@ -40,7 +40,8 @@ render() {
         printf '; }\n%s\n' '# END CCREF SHORTCUTS'
     fi
 }
-if [ "$action" = preview ]; then render "$rc"; exit; fi
+PosixShortcutInstaller() {
+if [ "$action" = preview ]; then ShellFunctionWriter "$rc"; return; fi
 umask 077
 lock="$rc.ccref-lock"
 mkdir "$lock" || { echo "Startup file is busy" >&2; exit 3; }
@@ -53,7 +54,7 @@ trap 'exit 4' HUP INT TERM
 [ -f "$rc" ] && [ ! -L "$rc" ] || exit 2
 cp -p "$rc" "$lock/original"
 cp -p "$lock/original" "$lock/stage"
-render "$lock/original" > "$lock/stage"
+ShellFunctionWriter "$lock/original" > "$lock/stage"
 "$host" -n "$lock/stage"
 if ! cmp -s "$rc" "$lock/original"; then
     echo "Startup file changed" >&2
@@ -62,3 +63,5 @@ fi
 if ! cmp -s "$rc" "$lock/stage"; then
     mv -f "$lock/stage" "$rc"
 fi
+}
+PosixShortcutInstaller

@@ -2,6 +2,7 @@
 set -euo pipefail
 fixture=$1
 installer="$(cd "$(dirname "$0")" && pwd)/install.sh"
+ShellIntegrationTests() {
 mkdir -p "$fixture"
 scratch="$(mktemp -d "$fixture/run.XXXXXXXX")"
 trap 'rm -rf "$scratch"' EXIT
@@ -20,3 +21,5 @@ actual="$(bash --noprofile --rcfile "$rc" -ic 'goto_proj && pwd' 2>/dev/null)"
 test "$actual" = "$directory"
 sh "$installer" remove bash "$rc" "$directory"
 cmp "$rc" "$scratch/before"
+}
+ShellIntegrationTests

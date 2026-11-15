@@ -1,580 +1,536 @@
 include(cmake/Examples.cmake)
 
-add_library(guide_reference OBJECT
-    "00-Index.cpp"
-    "00-Comparison-Tables.cpp"
-    "01-Foundations/00-Architecture.cpp"
-    "02-System-Programming/00-Architecture.cpp"
-    "03-Shell-and-Shortcuts/00-Architecture.cpp"
-    "04-GUI-and-SDL3/00-Architecture.cpp"
-    "05-AI-Inference/00-Architecture.cpp"
-    "06-AI-from-Scratch/00-Architecture.cpp"
-    "07-GPU-Computing/00-Architecture.cpp"
-    "01-Foundations/01-IO-Streams-and-Formatting.cpp"
-    "01-Foundations/02-Memory-and-Pointers.cpp"
-    "01-Foundations/03-Containers-and-Views.cpp"
-    "01-Foundations/04-Iterators-and-Algorithms.cpp"
-    "01-Foundations/05-Templates-and-Generic-Programming.cpp"
-    "01-Foundations/06-Concurrency-and-Time.cpp"
-    "01-Foundations/07-Types-Errors-and-C11.cpp"
-    "02-System-Programming/01-Filesystem-and-Durable-Storage.cpp"
-    "02-System-Programming/02-Processes-Threads-and-Cancellation.cpp"
-    "02-System-Programming/03-IPC-and-Event-Multiplexing.cpp"
-    "02-System-Programming/04-Dynamic-Libraries-Packaging-and-ABI.cpp"
-    "03-Shell-and-Shortcuts/01-Subprocess-Launch-and-Capture.cpp"
-    "03-Shell-and-Shortcuts/02-Shortcut-Model-and-Install-Lifecycle.cpp"
-    "03-Shell-and-Shortcuts/03-PowerShell-Profiles-and-Function-Dispatch.cpp"
-    "03-Shell-and-Shortcuts/04-CMD-AutoRun-and-DOSKEY.cpp"
-    "03-Shell-and-Shortcuts/05-Linux-and-macOS-Shell-Startup.cpp"
-    "04-GUI-and-SDL3/01-SDL3-Lifecycle-and-Event-Loop.cpp"
-    "04-GUI-and-SDL3/02-SDL3-Rendering-and-Resource-Ownership.cpp"
-    "04-GUI-and-SDL3/03-Dear-ImGui-Immediate-Mode.cpp"
-    "04-GUI-and-SDL3/04-Win32-Window-Procedure-Tray-and-Hotkeys.cpp"
-    "04-GUI-and-SDL3/05-Qt6-and-Native-Desktop-Differences.cpp"
-    "05-AI-Inference/01-Local-HTTP-and-Streaming.cpp"
-    "05-AI-Inference/02-llama-cpp-Native-Model-and-Context.cpp"
-    "05-AI-Inference/03-ONNX-Runtime-C-and-C-Bindings.cpp"
-    "05-AI-Inference/04-Tensor-Memory-and-Deployment.cpp"
-    "06-AI-from-Scratch/01-Tensor-and-Numeric-Foundation.cpp"
-    "06-AI-from-Scratch/02-Training-and-Automatic-Differentiation.cpp"
-    "06-AI-from-Scratch/03-Linear-Models-and-Deep-Networks.cpp"
-    "06-AI-from-Scratch/04-Computer-Vision.cpp"
-    "06-AI-from-Scratch/05-Language-Models-and-Tokenizers.cpp"
-    "06-AI-from-Scratch/06-Transformers-and-Small-LLMs.cpp"
-    "07-GPU-Computing/01-GPU-Execution-and-Memory.cpp"
-    "07-GPU-Computing/02-CUDA-Runtime-and-cuBLAS-on-NVIDIA.cpp"
-    "07-GPU-Computing/03-Vulkan-Compute-on-Windows-and-Linux.cpp"
-    "07-GPU-Computing/04-Metal-Compute-on-macOS.cpp"
-    "07-GPU-Computing/05-SDL-GPU-and-Render-Interop.cpp"
-    "07-GPU-Computing/06-Integrated-AI-and-GUI-Architecture.cpp"
-)
+# Reference files contain comments only; examples each have their own executable.
+file(GLOB_RECURSE guide_reference_sources CONFIGURE_DEPENDS
+    "*Reference.cpp" "*Overview.cpp" "*Architecture.cpp")
+add_library(guide_reference OBJECT 00-Index.cpp 00-Comparison-Tables.cpp ${guide_reference_sources})
 
-guide_example(guide_basic_01_Hello_World 20 "01-Foundations/00-Language-Basics/01-Hello-World.cpp")
+guide_example(guide_basic_01_Hello_World 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/01-Hello-World.cpp")
 guide_test(guide_basic_01_Hello_World)
 
-guide_example(guide_basic_02_Variables 20 "01-Foundations/00-Language-Basics/02-Variables.cpp")
+guide_example(guide_basic_02_Variables 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/02-Variables.cpp")
 guide_test(guide_basic_02_Variables)
 
-guide_example(guide_basic_03_Data_Types 20 "01-Foundations/00-Language-Basics/03-Data-Types.cpp")
+guide_example(guide_basic_03_Data_Types 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/03-Data-Types.cpp")
 guide_test(guide_basic_03_Data_Types)
 
-guide_example(guide_basic_04_Arithmetic 20 "01-Foundations/00-Language-Basics/04-Arithmetic.cpp")
+guide_example(guide_basic_04_Arithmetic 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/04-Arithmetic.cpp")
 guide_test(guide_basic_04_Arithmetic)
 
-guide_example(guide_basic_05_Comparisons 20 "01-Foundations/00-Language-Basics/05-Comparisons.cpp")
+guide_example(guide_basic_05_Comparisons 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/05-Comparisons.cpp")
 guide_test(guide_basic_05_Comparisons)
 
-guide_example(guide_basic_06_Console_Input 20 "01-Foundations/00-Language-Basics/06-Console-Input.cpp")
+guide_example(guide_basic_06_Console_Input 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/06-Console-Input.cpp")
 guide_test(guide_basic_06_Console_Input)
 
-guide_example(guide_basic_07_Conditions 20 "01-Foundations/00-Language-Basics/07-Conditions.cpp")
+guide_example(guide_basic_07_Conditions 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/07-Conditions.cpp")
 guide_test(guide_basic_07_Conditions)
 
-guide_example(guide_basic_08_Logical_Operators 20 "01-Foundations/00-Language-Basics/08-Logical-Operators.cpp")
+guide_example(guide_basic_08_Logical_Operators 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/08-Logical-Operators.cpp")
 guide_test(guide_basic_08_Logical_Operators)
 
-guide_example(guide_basic_09_While_Loops 20 "01-Foundations/00-Language-Basics/09-While-Loops.cpp")
+guide_example(guide_basic_09_While_Loops 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/09-While-Loops.cpp")
 guide_test(guide_basic_09_While_Loops)
 
-guide_example(guide_basic_10_For_Loops 20 "01-Foundations/00-Language-Basics/10-For-Loops.cpp")
+guide_example(guide_basic_10_For_Loops 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/10-For-Loops.cpp")
 guide_test(guide_basic_10_For_Loops)
 
-guide_example(guide_basic_11_Pointers 20 "01-Foundations/00-Language-Basics/11-Pointers.cpp")
+guide_example(guide_basic_11_Pointers 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/11-Pointers.cpp")
 guide_test(guide_basic_11_Pointers)
 
-guide_example(guide_basic_12_Function_Structure 20 "01-Foundations/00-Language-Basics/12-Function-Structure.cpp")
+guide_example(guide_basic_12_Function_Structure 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/12-Function-Structure.cpp")
 guide_test(guide_basic_12_Function_Structure)
 
-guide_example(guide_basic_13_Void_Functions 20 "01-Foundations/00-Language-Basics/13-Void-Functions.cpp")
+guide_example(guide_basic_13_Void_Functions 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/13-Void-Functions.cpp")
 guide_test(guide_basic_13_Void_Functions)
 
-guide_example(guide_basic_14_Return_Values 20 "01-Foundations/00-Language-Basics/14-Return-Values.cpp")
+guide_example(guide_basic_14_Return_Values 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/14-Return-Values.cpp")
 guide_test(guide_basic_14_Return_Values)
 
-guide_example(guide_basic_15_Parameters 20 "01-Foundations/00-Language-Basics/15-Parameters.cpp")
+guide_example(guide_basic_15_Parameters 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/15-Parameters.cpp")
 guide_test(guide_basic_15_Parameters)
 
-guide_example(guide_basic_16_Overloads 20 "01-Foundations/00-Language-Basics/16-Overloads.cpp")
+guide_example(guide_basic_16_Overloads 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/16-Overloads.cpp")
 guide_test(guide_basic_16_Overloads)
 
-guide_example(guide_basic_17_Scope 20 "01-Foundations/00-Language-Basics/17-Scope.cpp")
+guide_example(guide_basic_17_Scope 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/17-Scope.cpp")
 guide_test(guide_basic_17_Scope)
 
-guide_example(guide_basic_18_Value_Reference_Pointer 20 "01-Foundations/00-Language-Basics/18-Value-Reference-Pointer.cpp")
+guide_example(guide_basic_18_Value_Reference_Pointer 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/18-Value-Reference-Pointer.cpp")
 guide_test(guide_basic_18_Value_Reference_Pointer)
 
-guide_example(guide_basic_19_Const_Parameters 20 "01-Foundations/00-Language-Basics/19-Const-Parameters.cpp")
+guide_example(guide_basic_19_Const_Parameters 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/19-Const-Parameters.cpp")
 guide_test(guide_basic_19_Const_Parameters)
 
-guide_example(guide_basic_20_Recursion 20 "01-Foundations/00-Language-Basics/20-Recursion.cpp")
+guide_example(guide_basic_20_Recursion 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/20-Recursion.cpp")
 guide_test(guide_basic_20_Recursion)
 
-guide_example(guide_basic_21_Function_Templates 20 "01-Foundations/00-Language-Basics/21-Function-Templates.cpp")
+guide_example(guide_basic_21_Function_Templates 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/21-Function-Templates.cpp")
 guide_test(guide_basic_21_Function_Templates)
 
-guide_example(guide_basic_22_Inline_and_Lambdas 20 "01-Foundations/00-Language-Basics/22-Inline-and-Lambdas.cpp")
+guide_example(guide_basic_22_Inline_and_Lambdas 20 "1-Basic-C-and-CPP-Functionality/00-Language-Basics/22-Inline-and-Lambdas.cpp")
 guide_test(guide_basic_22_Inline_and_Lambdas)
 
-guide_foundation(1_01_01 20 "01-Foundations/Examples/1_01_01-std-cout.cpp")
+guide_foundation(1_01_01 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.01-std-cout/Example.cpp")
 guide_test(guide_1_01_01)
 
-guide_foundation(1_01_02 20 "01-Foundations/Examples/1_01_02-std-cerr.cpp")
+guide_foundation(1_01_02 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.02-std-cerr/Example.cpp")
 guide_test(guide_1_01_02)
 
-guide_foundation(1_01_03 20 "01-Foundations/Examples/1_01_03-std-printf.cpp")
+guide_foundation(1_01_03 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.03-std-printf/Example.cpp")
 guide_test(guide_1_01_03)
 
-guide_foundation(1_01_04 23 "01-Foundations/Examples/1_01_04-std-print.cpp")
+guide_foundation(1_01_04 23 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.04-std-print/Example.cpp")
 guide_test(guide_1_01_04)
 
-guide_foundation(1_01_05 23 "01-Foundations/Examples/1_01_05-std-println.cpp")
+guide_foundation(1_01_05 23 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.05-std-println/Example.cpp")
 guide_test(guide_1_01_05)
 
-guide_foundation(1_01_06 20 "01-Foundations/Examples/1_01_06-std-cin.cpp")
+guide_foundation(1_01_06 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.06-std-cin/Example.cpp")
 guide_fixture(guide_1_01_06 stdin.txt [==[ q
 ]==])
 guide_test(guide_1_01_06 INPUT stdin.txt)
 
-guide_foundation(1_01_07 20 "01-Foundations/Examples/1_01_07-std-getline.cpp")
+guide_foundation(1_01_07 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.07-std-getline/Example.cpp")
 guide_fixture(guide_1_01_07 stdin.txt [==[one record with spaces
 ]==])
 guide_test(guide_1_01_07 INPUT stdin.txt)
 
-guide_foundation(1_01_08 20 "01-Foundations/Examples/1_01_08-std-scanf.cpp")
+guide_foundation(1_01_08 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.08-std-scanf/Example.cpp")
 guide_fixture(guide_1_01_08 stdin.txt [==[READY
 ]==])
 guide_test(guide_1_01_08 INPUT stdin.txt)
 
-guide_foundation(1_01_09 20 "01-Foundations/Examples/1_01_09-std-fgets.cpp")
+guide_foundation(1_01_09 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.09-std-fgets/Example.cpp")
 guide_fixture(guide_1_01_09 stdin.txt [==[ping
 ]==])
 guide_test(guide_1_01_09 INPUT stdin.txt)
 
-guide_foundation(1_01_10 20 "01-Foundations/Examples/1_01_10-std-ifstream.cpp")
+guide_foundation(1_01_10 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.10-std-ifstream/Example.cpp")
 guide_fixture(guide_1_01_10 input.txt [==[jobs=4
 ]==])
 guide_test(guide_1_01_10 ARGS "input.txt")
 
-guide_foundation(1_01_11 20 "01-Foundations/Examples/1_01_11-std-ofstream.cpp")
+guide_foundation(1_01_11 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.11-std-ofstream/Example.cpp")
 guide_test(guide_1_01_11 ARGS "output.txt")
 
-guide_foundation(1_01_12 20 "01-Foundations/Examples/1_01_12-std-fstream.cpp")
+guide_foundation(1_01_12 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.12-std-fstream/Example.cpp")
 guide_test(guide_1_01_12 ARGS "rw.bin")
 
-guide_foundation(1_01_13 20 "01-Foundations/Examples/1_01_13-std-FILE.cpp")
+guide_foundation(1_01_13 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.13-std-FILE/Example.cpp")
 guide_test(guide_1_01_13 ARGS "scratch.txt")
 
-guide_foundation(1_01_14 20 "01-Foundations/Examples/1_01_14-std-fopen.cpp")
+guide_foundation(1_01_14 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.14-std-fopen/Example.cpp")
 guide_fixture(guide_1_01_14 magic.bin [==[Q]==])
 guide_test(guide_1_01_14 ARGS "magic.bin")
 
-guide_foundation(1_01_15 20 "01-Foundations/Examples/1_01_15-std-fread.cpp")
+guide_foundation(1_01_15 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.15-std-fread/Example.cpp")
 guide_fixture(guide_1_01_15 header.bin [==[LOG1]==])
 guide_test(guide_1_01_15 ARGS "header.bin")
 
-guide_foundation(1_01_16 20 "01-Foundations/Examples/1_01_16-std-fwrite.cpp")
+guide_foundation(1_01_16 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.16-std-fwrite/Example.cpp")
 guide_test(guide_1_01_16 ARGS "record.bin")
 
-guide_foundation(1_01_17 20 "01-Foundations/Examples/1_01_17-std-fseek.cpp")
+guide_foundation(1_01_17 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.17-std-fseek/Example.cpp")
 guide_fixture(guide_1_01_17 record.bin [==[AB]==])
 guide_test(guide_1_01_17 ARGS "record.bin")
 
-guide_foundation(1_01_18 20 "01-Foundations/Examples/1_01_18-std-ftell.cpp")
+guide_foundation(1_01_18 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.18-std-ftell/Example.cpp")
 guide_fixture(guide_1_01_18 record.bin [==[AB]==])
 guide_test(guide_1_01_18 ARGS "record.bin")
 
-guide_foundation(1_01_19 20 "01-Foundations/Examples/1_01_19-std-fclose.cpp")
+guide_foundation(1_01_19 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.19-std-fclose/Example.cpp")
 guide_test(guide_1_01_19 ARGS "commit.txt")
 
-guide_foundation(1_01_20 20 "01-Foundations/Examples/1_01_20-std-ferror.cpp")
+guide_foundation(1_01_20 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.20-std-ferror/Example.cpp")
 guide_fixture(guide_1_01_20 payload.bin [==[abc]==])
 guide_test(guide_1_01_20 ARGS "payload.bin")
 
-guide_foundation(1_01_21 20 "01-Foundations/Examples/1_01_21-std-fflush.cpp")
+guide_foundation(1_01_21 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.21-std-fflush/Example.cpp")
 guide_test(guide_1_01_21)
 
-guide_foundation(1_01_22 20 "01-Foundations/Examples/1_01_22-std-format.cpp")
+guide_foundation(1_01_22 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.22-std-format/Example.cpp")
 guide_test(guide_1_01_22)
 
-guide_foundation(1_01_23 20 "01-Foundations/Examples/1_01_23-std-snprintf.cpp")
+guide_foundation(1_01_23 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.23-std-snprintf/Example.cpp")
 guide_test(guide_1_01_23)
 
-guide_foundation(1_01_24 20 "01-Foundations/Examples/1_01_24-std-to-chars.cpp")
+guide_foundation(1_01_24 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.24-std-to-chars/Example.cpp")
 guide_test(guide_1_01_24)
 
-guide_foundation(1_01_25 20 "01-Foundations/Examples/1_01_25-std-from-chars.cpp")
+guide_foundation(1_01_25 20 "1-Basic-C-and-CPP-Functionality/1.01-I-O-Streams-Formatting/1.01.25-std-from-chars/Example.cpp")
 guide_test(guide_1_01_25)
 
-guide_foundation(1_02_01 20 "01-Foundations/Examples/1_02_01-std-unique-ptr.cpp")
+guide_foundation(1_02_01 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.01-std-unique-ptr/Example.cpp")
 guide_test(guide_1_02_01 ARGS "scratch.txt")
 
-guide_foundation(1_02_02 20 "01-Foundations/Examples/1_02_02-std-shared-ptr.cpp")
+guide_foundation(1_02_02 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.02-std-shared-ptr/Example.cpp")
 guide_test(guide_1_02_02)
 
-guide_foundation(1_02_03 20 "01-Foundations/Examples/1_02_03-std-weak-ptr.cpp")
+guide_foundation(1_02_03 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.03-std-weak-ptr/Example.cpp")
 guide_test(guide_1_02_03)
 
-guide_foundation(1_02_04 20 "01-Foundations/Examples/1_02_04-std-make-unique.cpp")
+guide_foundation(1_02_04 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.04-std-make-unique/Example.cpp")
 guide_test(guide_1_02_04)
 
-guide_foundation(1_02_05 20 "01-Foundations/Examples/1_02_05-std-make-shared.cpp")
+guide_foundation(1_02_05 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.05-std-make-shared/Example.cpp")
 guide_test(guide_1_02_05)
 
-guide_foundation(1_02_06 20 "01-Foundations/Examples/1_02_06-std-malloc.cpp")
+guide_foundation(1_02_06 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.06-std-malloc/Example.cpp")
 guide_test(guide_1_02_06)
 
-guide_foundation(1_02_07 20 "01-Foundations/Examples/1_02_07-std-calloc.cpp")
+guide_foundation(1_02_07 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.07-std-calloc/Example.cpp")
 guide_test(guide_1_02_07)
 
-guide_foundation(1_02_08 20 "01-Foundations/Examples/1_02_08-std-realloc.cpp")
+guide_foundation(1_02_08 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.08-std-realloc/Example.cpp")
 guide_test(guide_1_02_08)
 
-guide_foundation(1_02_09 20 "01-Foundations/Examples/1_02_09-std-free.cpp")
+guide_foundation(1_02_09 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.09-std-free/Example.cpp")
 guide_test(guide_1_02_09)
 
-guide_foundation(1_02_10 20 "01-Foundations/Examples/1_02_10-new.cpp")
+guide_foundation(1_02_10 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.10-new/Example.cpp")
 guide_test(guide_1_02_10)
 
-guide_foundation(1_02_11 20 "01-Foundations/Examples/1_02_11-delete.cpp")
+guide_foundation(1_02_11 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.11-delete/Example.cpp")
 guide_test(guide_1_02_11)
 
-guide_foundation(1_02_12 20 "01-Foundations/Examples/1_02_12-std-construct-at.cpp")
+guide_foundation(1_02_12 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.12-std-construct-at/Example.cpp")
 guide_test(guide_1_02_12)
 
-guide_foundation(1_02_13 20 "01-Foundations/Examples/1_02_13-std-destroy-at.cpp")
+guide_foundation(1_02_13 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.13-std-destroy-at/Example.cpp")
 guide_test(guide_1_02_13)
 
-guide_foundation(1_02_14 20 "01-Foundations/Examples/1_02_14-std-align.cpp")
+guide_foundation(1_02_14 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.14-std-align/Example.cpp")
 guide_test(guide_1_02_14)
 
-guide_foundation(1_02_15 20 "01-Foundations/Examples/1_02_15-std-memcpy.cpp")
+guide_foundation(1_02_15 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.15-std-memcpy/Example.cpp")
 guide_test(guide_1_02_15)
 
-guide_foundation(1_02_16 20 "01-Foundations/Examples/1_02_16-std-memmove.cpp")
+guide_foundation(1_02_16 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.16-std-memmove/Example.cpp")
 guide_test(guide_1_02_16)
 
-guide_foundation(1_02_17 20 "01-Foundations/Examples/1_02_17-std-memset.cpp")
+guide_foundation(1_02_17 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.17-std-memset/Example.cpp")
 guide_test(guide_1_02_17)
 
-guide_foundation(1_02_18 20 "01-Foundations/Examples/1_02_18-std-bit-cast.cpp")
+guide_foundation(1_02_18 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.18-std-bit-cast/Example.cpp")
 guide_test(guide_1_02_18)
 
-guide_foundation(1_02_19 20 "01-Foundations/Examples/1_02_19-std-allocator.cpp")
+guide_foundation(1_02_19 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.19-std-allocator/Example.cpp")
 guide_test(guide_1_02_19)
 
-guide_foundation(1_02_20 20 "01-Foundations/Examples/1_02_20-std-pmr-memory-resource.cpp")
+guide_foundation(1_02_20 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.20-std-pmr-memory-resource/Example.cpp")
 guide_test(guide_1_02_20)
 
-guide_foundation(1_02_21 20 "01-Foundations/Examples/1_02_21-std-pmr-polymorphic-allocator.cpp")
+guide_foundation(1_02_21 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.21-std-pmr-polymorphic-allocator/Example.cpp")
 guide_test(guide_1_02_21)
 
-guide_foundation(1_02_22 20 "01-Foundations/Examples/1_02_22-std-pmr-monotonic-buffer-resource.cpp")
+guide_foundation(1_02_22 20 "1-Basic-C-and-CPP-Functionality/1.02-Memory-Pointers/1.02.22-std-pmr-monotonic-buffer-resource/Example.cpp")
 guide_test(guide_1_02_22)
 
-guide_foundation(1_03_01 20 "01-Foundations/Examples/1_03_01-std-array.cpp")
+guide_foundation(1_03_01 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.01-std-array/Example.cpp")
 guide_test(guide_1_03_01)
 
-guide_foundation(1_03_02 20 "01-Foundations/Examples/1_03_02-std-vector.cpp")
+guide_foundation(1_03_02 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.02-std-vector/Example.cpp")
 guide_test(guide_1_03_02)
 
-guide_foundation(1_03_03 20 "01-Foundations/Examples/1_03_03-std-deque.cpp")
+guide_foundation(1_03_03 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.03-std-deque/Example.cpp")
 guide_test(guide_1_03_03)
 
-guide_foundation(1_03_04 20 "01-Foundations/Examples/1_03_04-std-list.cpp")
+guide_foundation(1_03_04 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.04-std-list/Example.cpp")
 guide_test(guide_1_03_04)
 
-guide_foundation(1_03_05 20 "01-Foundations/Examples/1_03_05-std-map.cpp")
+guide_foundation(1_03_05 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.05-std-map/Example.cpp")
 guide_test(guide_1_03_05)
 
-guide_foundation(1_03_06 20 "01-Foundations/Examples/1_03_06-std-set.cpp")
+guide_foundation(1_03_06 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.06-std-set/Example.cpp")
 guide_test(guide_1_03_06)
 
-guide_foundation(1_03_07 20 "01-Foundations/Examples/1_03_07-std-unordered-map.cpp")
+guide_foundation(1_03_07 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.07-std-unordered-map/Example.cpp")
 guide_test(guide_1_03_07)
 
-guide_foundation(1_03_08 20 "01-Foundations/Examples/1_03_08-std-unordered-set.cpp")
+guide_foundation(1_03_08 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.08-std-unordered-set/Example.cpp")
 guide_test(guide_1_03_08)
 
-guide_foundation(1_03_09 20 "01-Foundations/Examples/1_03_09-std-stack.cpp")
+guide_foundation(1_03_09 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.09-std-stack/Example.cpp")
 guide_test(guide_1_03_09)
 
-guide_foundation(1_03_10 20 "01-Foundations/Examples/1_03_10-std-queue.cpp")
+guide_foundation(1_03_10 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.10-std-queue/Example.cpp")
 guide_test(guide_1_03_10)
 
-guide_foundation(1_03_11 20 "01-Foundations/Examples/1_03_11-std-priority-queue.cpp")
+guide_foundation(1_03_11 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.11-std-priority-queue/Example.cpp")
 guide_test(guide_1_03_11)
 
-guide_foundation(1_03_12 20 "01-Foundations/Examples/1_03_12-std-string.cpp")
+guide_foundation(1_03_12 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.12-std-string/Example.cpp")
 guide_test(guide_1_03_12)
 
-guide_foundation(1_03_13 20 "01-Foundations/Examples/1_03_13-std-string-view.cpp")
+guide_foundation(1_03_13 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.13-std-string-view/Example.cpp")
 guide_test(guide_1_03_13)
 
-guide_foundation(1_03_14 20 "01-Foundations/Examples/1_03_14-std-span.cpp")
+guide_foundation(1_03_14 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.14-std-span/Example.cpp")
 guide_test(guide_1_03_14)
 
-guide_foundation(1_03_15 20 "01-Foundations/Examples/1_03_15-std-pair.cpp")
+guide_foundation(1_03_15 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.15-std-pair/Example.cpp")
 guide_test(guide_1_03_15)
 
-guide_foundation(1_03_16 20 "01-Foundations/Examples/1_03_16-std-tuple.cpp")
+guide_foundation(1_03_16 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.16-std-tuple/Example.cpp")
 guide_test(guide_1_03_16)
 
-guide_foundation(1_03_17 20 "01-Foundations/Examples/1_03_17-std-get.cpp")
+guide_foundation(1_03_17 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.17-std-get/Example.cpp")
 guide_test(guide_1_03_17)
 
-guide_foundation(1_03_18 20 "01-Foundations/Examples/1_03_18-std-optional.cpp")
+guide_foundation(1_03_18 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.18-std-optional/Example.cpp")
 guide_test(guide_1_03_18)
 
-guide_foundation(1_03_19 20 "01-Foundations/Examples/1_03_19-std-variant.cpp")
+guide_foundation(1_03_19 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.19-std-variant/Example.cpp")
 guide_test(guide_1_03_19)
 
-guide_foundation(1_03_20 20 "01-Foundations/Examples/1_03_20-std-visit.cpp")
+guide_foundation(1_03_20 20 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.20-std-visit/Example.cpp")
 guide_test(guide_1_03_20)
 
-guide_foundation(1_03_21 23 "01-Foundations/Examples/1_03_21-std-expected.cpp")
+guide_foundation(1_03_21 23 "1-Basic-C-and-CPP-Functionality/1.03-STL-Containers-Views/1.03.21-std-expected/Example.cpp")
 guide_test(guide_1_03_21)
 
-guide_foundation(1_04_01 20 "01-Foundations/Examples/1_04_01-std-begin.cpp")
+guide_foundation(1_04_01 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.01-std-begin/Example.cpp")
 guide_test(guide_1_04_01)
 
-guide_foundation(1_04_02 20 "01-Foundations/Examples/1_04_02-std-end.cpp")
+guide_foundation(1_04_02 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.02-std-end/Example.cpp")
 guide_test(guide_1_04_02)
 
-guide_foundation(1_04_03 20 "01-Foundations/Examples/1_04_03-std-distance.cpp")
+guide_foundation(1_04_03 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.03-std-distance/Example.cpp")
 guide_test(guide_1_04_03)
 
-guide_foundation(1_04_04 20 "01-Foundations/Examples/1_04_04-std-advance.cpp")
+guide_foundation(1_04_04 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.04-std-advance/Example.cpp")
 guide_test(guide_1_04_04)
 
-guide_foundation(1_04_05 20 "01-Foundations/Examples/1_04_05-std-back-inserter.cpp")
+guide_foundation(1_04_05 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.05-std-back-inserter/Example.cpp")
 guide_test(guide_1_04_05)
 
-guide_foundation(1_04_06 20 "01-Foundations/Examples/1_04_06-std-sort.cpp")
+guide_foundation(1_04_06 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.06-std-sort/Example.cpp")
 guide_test(guide_1_04_06)
 
-guide_foundation(1_04_07 20 "01-Foundations/Examples/1_04_07-std-ranges-sort.cpp")
+guide_foundation(1_04_07 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.07-std-ranges-sort/Example.cpp")
 guide_test(guide_1_04_07)
 
-guide_foundation(1_04_08 20 "01-Foundations/Examples/1_04_08-std-ranges-find-if.cpp")
+guide_foundation(1_04_08 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.08-std-ranges-find-if/Example.cpp")
 guide_test(guide_1_04_08)
 
-guide_foundation(1_04_09 20 "01-Foundations/Examples/1_04_09-std-ranges-lower-bound.cpp")
+guide_foundation(1_04_09 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.09-std-ranges-lower-bound/Example.cpp")
 guide_test(guide_1_04_09)
 
-guide_foundation(1_04_10 20 "01-Foundations/Examples/1_04_10-std-ranges-transform.cpp")
+guide_foundation(1_04_10 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.10-std-ranges-transform/Example.cpp")
 guide_test(guide_1_04_10)
 
-guide_foundation(1_04_11 20 "01-Foundations/Examples/1_04_11-std-erase-if.cpp")
+guide_foundation(1_04_11 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.11-std-erase-if/Example.cpp")
 guide_test(guide_1_04_11)
 
-guide_foundation(1_04_12 20 "01-Foundations/Examples/1_04_12-std-accumulate.cpp")
+guide_foundation(1_04_12 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.12-std-accumulate/Example.cpp")
 guide_test(guide_1_04_12)
 
-guide_foundation(1_04_13 20 "01-Foundations/Examples/1_04_13-std-reduce.cpp")
+guide_foundation(1_04_13 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.13-std-reduce/Example.cpp")
 guide_test(guide_1_04_13)
 
-guide_foundation(1_04_14 20 "01-Foundations/Examples/1_04_14-std-transform-reduce.cpp")
+guide_foundation(1_04_14 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.14-std-transform-reduce/Example.cpp")
 guide_test(guide_1_04_14)
 
-guide_foundation(1_04_15 20 "01-Foundations/Examples/1_04_15-std-exclusive-scan.cpp")
+guide_foundation(1_04_15 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.15-std-exclusive-scan/Example.cpp")
 guide_test(guide_1_04_15)
 
-guide_foundation(1_04_16 20 "01-Foundations/Examples/1_04_16-std-views-iota.cpp")
+guide_foundation(1_04_16 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.16-std-views-iota/Example.cpp")
 guide_test(guide_1_04_16)
 
-guide_foundation(1_04_17 20 "01-Foundations/Examples/1_04_17-std-views-filter.cpp")
+guide_foundation(1_04_17 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.17-std-views-filter/Example.cpp")
 guide_test(guide_1_04_17)
 
-guide_foundation(1_04_18 20 "01-Foundations/Examples/1_04_18-std-views-transform.cpp")
+guide_foundation(1_04_18 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.18-std-views-transform/Example.cpp")
 guide_test(guide_1_04_18)
 
-guide_foundation(1_04_19 20 "01-Foundations/Examples/1_04_19-std-views-take.cpp")
+guide_foundation(1_04_19 20 "1-Basic-C-and-CPP-Functionality/1.04-Iterators-Algorithms-Numeric-Reductions/1.04.19-std-views-take/Example.cpp")
 guide_test(guide_1_04_19)
 
-guide_foundation(1_05_01 20 "01-Foundations/Examples/1_05_01-Function-templates.cpp")
+guide_foundation(1_05_01 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.01-Function-templates/Example.cpp")
 guide_test(guide_1_05_01)
 
-guide_foundation(1_05_02 20 "01-Foundations/Examples/1_05_02-Class-templates.cpp")
+guide_foundation(1_05_02 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.02-Class-templates/Example.cpp")
 guide_test(guide_1_05_02)
 
-guide_foundation(1_05_03 20 "01-Foundations/Examples/1_05_03-Variadic-templates-and-fold-expressions.cpp")
+guide_foundation(1_05_03 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.03-Variadic-templates-and-fold-expressions/Example.cpp")
 guide_test(guide_1_05_03)
 
-guide_foundation(1_05_04 20 "01-Foundations/Examples/1_05_04-Template-specialization-and-deduction.cpp")
+guide_foundation(1_05_04 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.04-Template-specialization-and-deduction/Example.cpp")
 guide_test(guide_1_05_04)
 
-guide_foundation(1_05_05 20 "01-Foundations/Examples/1_05_05-requires.cpp")
+guide_foundation(1_05_05 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.05-requires/Example.cpp")
 guide_test(guide_1_05_05)
 
-guide_foundation(1_05_06 20 "01-Foundations/Examples/1_05_06-std-same-as.cpp")
+guide_foundation(1_05_06 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.06-std-same-as/Example.cpp")
 guide_test(guide_1_05_06)
 
-guide_foundation(1_05_07 20 "01-Foundations/Examples/1_05_07-std-integral.cpp")
+guide_foundation(1_05_07 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.07-std-integral/Example.cpp")
 guide_test(guide_1_05_07)
 
-guide_foundation(1_05_08 20 "01-Foundations/Examples/1_05_08-std-remove-cvref-t.cpp")
+guide_foundation(1_05_08 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.08-std-remove-cvref-t/Example.cpp")
 guide_test(guide_1_05_08)
 
-guide_foundation(1_05_09 20 "01-Foundations/Examples/1_05_09-std-is-trivially-copyable-v.cpp")
+guide_foundation(1_05_09 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.09-std-is-trivially-copyable-v/Example.cpp")
 guide_test(guide_1_05_09)
 
-guide_foundation(1_05_10 20 "01-Foundations/Examples/1_05_10-std-move.cpp")
+guide_foundation(1_05_10 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.10-std-move/Example.cpp")
 guide_test(guide_1_05_10)
 
-guide_foundation(1_05_11 20 "01-Foundations/Examples/1_05_11-std-forward.cpp")
+guide_foundation(1_05_11 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.11-std-forward/Example.cpp")
 guide_test(guide_1_05_11)
 
-guide_foundation(1_05_12 20 "01-Foundations/Examples/1_05_12-std-invoke.cpp")
+guide_foundation(1_05_12 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.12-std-invoke/Example.cpp")
 guide_test(guide_1_05_12)
 
-guide_foundation(1_05_13 20 "01-Foundations/Examples/1_05_13-std-function.cpp")
+guide_foundation(1_05_13 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.13-std-function/Example.cpp")
 guide_test(guide_1_05_13)
 
-guide_foundation(1_05_14 23 "01-Foundations/Examples/1_05_14-std-move-only-function.cpp")
+guide_foundation(1_05_14 23 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.14-std-move-only-function/Example.cpp")
 guide_test(guide_1_05_14)
 
-guide_foundation(1_05_15 20 "01-Foundations/Examples/1_05_15-constexpr.cpp")
+guide_foundation(1_05_15 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.15-constexpr/Example.cpp")
 guide_test(guide_1_05_15)
 
-guide_foundation(1_05_16 20 "01-Foundations/Examples/1_05_16-consteval.cpp")
+guide_foundation(1_05_16 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.16-consteval/Example.cpp")
 guide_test(guide_1_05_16)
 
-guide_foundation(1_05_17 20 "01-Foundations/Examples/1_05_17-constinit.cpp")
+guide_foundation(1_05_17 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.17-constinit/Example.cpp")
 guide_test(guide_1_05_17)
 
-guide_foundation(1_05_18 20 "01-Foundations/Examples/1_05_18-if-constexpr.cpp")
+guide_foundation(1_05_18 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.18-if-constexpr/Example.cpp")
 guide_test(guide_1_05_18)
 
-guide_foundation(1_05_19 20 "01-Foundations/Examples/1_05_19-static-assert.cpp")
+guide_foundation(1_05_19 20 "1-Basic-C-and-CPP-Functionality/1.05-Templates-Generic-Programming/1.05.19-static-assert/Example.cpp")
 guide_test(guide_1_05_19)
 
-guide_foundation(1_06_01 20 "01-Foundations/Examples/1_06_01-std-thread.cpp")
+guide_foundation(1_06_01 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.01-std-thread/Example.cpp")
 guide_test(guide_1_06_01)
 
-guide_foundation(1_06_02 20 "01-Foundations/Examples/1_06_02-std-jthread.cpp")
+guide_foundation(1_06_02 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.02-std-jthread/Example.cpp")
 guide_test(guide_1_06_02)
 
-guide_foundation(1_06_03 20 "01-Foundations/Examples/1_06_03-std-stop-source.cpp")
+guide_foundation(1_06_03 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.03-std-stop-source/Example.cpp")
 guide_test(guide_1_06_03)
 
-guide_foundation(1_06_04 20 "01-Foundations/Examples/1_06_04-std-stop-token.cpp")
+guide_foundation(1_06_04 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.04-std-stop-token/Example.cpp")
 guide_test(guide_1_06_04)
 
-guide_foundation(1_06_05 20 "01-Foundations/Examples/1_06_05-std-stop-callback.cpp")
+guide_foundation(1_06_05 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.05-std-stop-callback/Example.cpp")
 guide_test(guide_1_06_05)
 
-guide_foundation(1_06_06 20 "01-Foundations/Examples/1_06_06-std-mutex.cpp")
+guide_foundation(1_06_06 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.06-std-mutex/Example.cpp")
 guide_test(guide_1_06_06)
 
-guide_foundation(1_06_07 20 "01-Foundations/Examples/1_06_07-std-lock-guard.cpp")
+guide_foundation(1_06_07 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.07-std-lock-guard/Example.cpp")
 guide_test(guide_1_06_07)
 
-guide_foundation(1_06_08 20 "01-Foundations/Examples/1_06_08-std-unique-lock.cpp")
+guide_foundation(1_06_08 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.08-std-unique-lock/Example.cpp")
 guide_test(guide_1_06_08)
 
-guide_foundation(1_06_09 20 "01-Foundations/Examples/1_06_09-std-scoped-lock.cpp")
+guide_foundation(1_06_09 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.09-std-scoped-lock/Example.cpp")
 guide_test(guide_1_06_09)
 
-guide_foundation(1_06_10 20 "01-Foundations/Examples/1_06_10-std-shared-mutex.cpp")
+guide_foundation(1_06_10 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.10-std-shared-mutex/Example.cpp")
 guide_test(guide_1_06_10)
 
-guide_foundation(1_06_11 20 "01-Foundations/Examples/1_06_11-std-shared-lock.cpp")
+guide_foundation(1_06_11 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.11-std-shared-lock/Example.cpp")
 guide_test(guide_1_06_11)
 
-guide_foundation(1_06_12 20 "01-Foundations/Examples/1_06_12-std-condition-variable.cpp")
+guide_foundation(1_06_12 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.12-std-condition-variable/Example.cpp")
 guide_test(guide_1_06_12)
 
-guide_foundation(1_06_13 20 "01-Foundations/Examples/1_06_13-std-condition-variable-any.cpp")
+guide_foundation(1_06_13 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.13-std-condition-variable-any/Example.cpp")
 guide_test(guide_1_06_13)
 
-guide_foundation(1_06_14 20 "01-Foundations/Examples/1_06_14-std-counting-semaphore.cpp")
+guide_foundation(1_06_14 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.14-std-counting-semaphore/Example.cpp")
 guide_test(guide_1_06_14)
 
-guide_foundation(1_06_15 20 "01-Foundations/Examples/1_06_15-std-latch.cpp")
+guide_foundation(1_06_15 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.15-std-latch/Example.cpp")
 guide_test(guide_1_06_15)
 
-guide_foundation(1_06_16 20 "01-Foundations/Examples/1_06_16-std-barrier.cpp")
+guide_foundation(1_06_16 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.16-std-barrier/Example.cpp")
 guide_test(guide_1_06_16)
 
-guide_foundation(1_06_17 20 "01-Foundations/Examples/1_06_17-std-atomic.cpp")
+guide_foundation(1_06_17 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.17-std-atomic/Example.cpp")
 guide_test(guide_1_06_17)
 
-guide_foundation(1_06_18 20 "01-Foundations/Examples/1_06_18-std-atomic-ref.cpp")
+guide_foundation(1_06_18 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.18-std-atomic-ref/Example.cpp")
 guide_test(guide_1_06_18)
 
-guide_foundation(1_06_19 20 "01-Foundations/Examples/1_06_19-std-memory-order.cpp")
+guide_foundation(1_06_19 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.19-std-memory-order/Example.cpp")
 guide_test(guide_1_06_19)
 
-guide_foundation(1_06_20 20 "01-Foundations/Examples/1_06_20-std-async.cpp")
+guide_foundation(1_06_20 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.20-std-async/Example.cpp")
 guide_test(guide_1_06_20)
 
-guide_foundation(1_06_21 20 "01-Foundations/Examples/1_06_21-std-future.cpp")
+guide_foundation(1_06_21 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.21-std-future/Example.cpp")
 guide_test(guide_1_06_21)
 
-guide_foundation(1_06_22 20 "01-Foundations/Examples/1_06_22-std-promise.cpp")
+guide_foundation(1_06_22 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.22-std-promise/Example.cpp")
 guide_test(guide_1_06_22)
 
-guide_foundation(1_06_23 20 "01-Foundations/Examples/1_06_23-std-packaged-task.cpp")
+guide_foundation(1_06_23 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.23-std-packaged-task/Example.cpp")
 guide_test(guide_1_06_23)
 
-guide_foundation(1_06_24 20 "01-Foundations/Examples/1_06_24-std-chrono-steady-clock.cpp")
+guide_foundation(1_06_24 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.24-std-chrono-steady-clock/Example.cpp")
 guide_test(guide_1_06_24)
 
-guide_foundation(1_06_25 20 "01-Foundations/Examples/1_06_25-std-chrono-system-clock.cpp")
+guide_foundation(1_06_25 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.25-std-chrono-system-clock/Example.cpp")
 guide_test(guide_1_06_25)
 
-guide_foundation(1_06_26 20 "01-Foundations/Examples/1_06_26-std-chrono-duration.cpp")
+guide_foundation(1_06_26 20 "1-Basic-C-and-CPP-Functionality/1.06-Concurrency-Time/1.06.26-std-chrono-duration/Example.cpp")
 guide_test(guide_1_06_26)
 
-guide_foundation(1_07_01 20 "01-Foundations/Examples/1_07_01-std-size-t.cpp")
+guide_foundation(1_07_01 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.01-std-size-t/Example.cpp")
 guide_test(guide_1_07_01)
 
-guide_foundation(1_07_02 20 "01-Foundations/Examples/1_07_02-std-uint32-t.cpp")
+guide_foundation(1_07_02 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.02-std-uint32-t/Example.cpp")
 guide_test(guide_1_07_02)
 
-guide_foundation(1_07_03 20 "01-Foundations/Examples/1_07_03-std-numeric-limits.cpp")
+guide_foundation(1_07_03 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.03-std-numeric-limits/Example.cpp")
 guide_test(guide_1_07_03)
 
-guide_foundation(1_07_04 20 "01-Foundations/Examples/1_07_04-std-endian.cpp")
+guide_foundation(1_07_04 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.04-std-endian/Example.cpp")
 guide_test(guide_1_07_04)
 
-guide_foundation(1_07_05 23 "01-Foundations/Examples/1_07_05-std-byteswap.cpp")
+guide_foundation(1_07_05 23 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.05-std-byteswap/Example.cpp")
 guide_test(guide_1_07_05)
 
-guide_foundation(1_07_06 20 "01-Foundations/Examples/1_07_06-std-errc.cpp")
+guide_foundation(1_07_06 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.06-std-errc/Example.cpp")
 guide_test(guide_1_07_06)
 
-guide_foundation(1_07_07 20 "01-Foundations/Examples/1_07_07-std-error-code.cpp")
+guide_foundation(1_07_07 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.07-std-error-code/Example.cpp")
 guide_test(guide_1_07_07)
 
-guide_foundation(1_07_08 20 "01-Foundations/Examples/1_07_08-std-system-error.cpp")
+guide_foundation(1_07_08 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.08-std-system-error/Example.cpp")
 guide_test(guide_1_07_08)
 
-guide_foundation(1_07_09 20 "01-Foundations/Examples/1_07_09-assert.cpp")
+guide_foundation(1_07_09 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.09-assert/Example.cpp")
 guide_test(guide_1_07_09)
 
-guide_foundation(1_07_10 20 "01-Foundations/Examples/1_07_10-std-source-location.cpp")
+guide_foundation(1_07_10 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.10-std-source-location/Example.cpp")
 guide_test(guide_1_07_10)
 
-guide_foundation(1_07_11 20 "01-Foundations/Examples/1_07_11-noexcept.cpp")
+guide_foundation(1_07_11 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.11-noexcept/Example.cpp")
 guide_test(guide_1_07_11)
 
-guide_foundation(1_07_12 20 "01-Foundations/Examples/1_07_12-extern-C/counter.c" "01-Foundations/Examples/1_07_12-extern-C/main.cpp")
+guide_foundation(1_07_12 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.12-extern-C/counter.c" "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.12-extern-C/main.cpp")
 guide_test(guide_1_07_12)
 
-guide_foundation(1_07_13 20 "01-Foundations/Examples/1_07_13-Static-assert.c")
+guide_foundation(1_07_13 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.13-Static-assert/Example.c")
 guide_test(guide_1_07_13)
 
-guide_foundation(1_07_14 20 "01-Foundations/Examples/1_07_14-Alignas.c")
+guide_foundation(1_07_14 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.14-Alignas/Example.c")
 guide_test(guide_1_07_14)
 
-guide_foundation(1_07_15 20 "01-Foundations/Examples/1_07_15-Atomic.c")
+guide_foundation(1_07_15 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.15-Atomic/Example.c")
 guide_test(guide_1_07_15)
 
-guide_foundation(1_07_16 20 "01-Foundations/Examples/1_07_16-atomic-load-explicit.c")
+guide_foundation(1_07_16 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.16-atomic-load-explicit/Example.c")
 guide_test(guide_1_07_16)
 
-guide_foundation(1_07_17 20 "01-Foundations/Examples/1_07_17-atomic-store-explicit.c")
+guide_foundation(1_07_17 20 "1-Basic-C-and-CPP-Functionality/1.07-Types-Error-Contracts-C11-Interoperability/1.07.17-atomic-store-explicit/Example.c")
 guide_test(guide_1_07_17)
 
 guide_example(guide_stdlib_fs 20 "Examples/stdlib_fs/main.cpp")
@@ -792,4 +748,12 @@ if(GUIDE_BUILD_NATIVE_DESKTOP)
         guide_example(guide_x11_hotkey 20 Examples/x11_hotkey/main.cpp)
         target_link_libraries(guide_x11_hotkey PRIVATE X11::X11)
     endif()
+endif()
+
+include(cmake/IndexExamples.cmake)
+
+find_package(Python3 QUIET COMPONENTS Interpreter)
+if(BUILD_TESTING AND Python3_Interpreter_FOUND)
+    add_test(NAME guide_index_integrity
+        COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tools/update_guide.py" --check)
 endif()

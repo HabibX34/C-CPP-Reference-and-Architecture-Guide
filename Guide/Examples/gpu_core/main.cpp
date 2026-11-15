@@ -37,10 +37,13 @@ std::vector<float> matmul_reference(GemmShape s, std::span<const float> a,
     if (a.size() != GemmShape::count(s.m, s.k) || b.size() != GemmShape::count(s.k, s.n))
         throw std::invalid_argument("GEMM inputs");
     std::vector<float> c(GemmShape::count(s.m, s.n));
+    /// Row-major C has M rows and N columns. K is the shared reduction dimension.
     for (std::size_t i = 0; i < s.m; ++i)
         for (std::size_t j = 0; j < s.n; ++j) {
+            /// A wider accumulator makes this a useful correctness reference for float kernels.
             double sum = 0;
             for (std::size_t k = 0; k < s.k; ++k)
+                /// A[i,k] and B[k,j] each use their own physical row width.
                 sum += static_cast<double>(a[i * s.k + k]) * b[k * s.n + j];
             c[i * s.n + j] = static_cast<float>(sum);
         }

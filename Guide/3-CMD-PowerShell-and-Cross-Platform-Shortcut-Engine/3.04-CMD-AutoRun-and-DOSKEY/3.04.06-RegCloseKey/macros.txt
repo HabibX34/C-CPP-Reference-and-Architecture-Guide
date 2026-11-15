@@ -1,0 +1,2 @@
+goto-proj=cd /d "C:\Dev\Project"
+refhelp=echo Available shortcut: goto-proj

@@ -19,18 +19,28 @@
 
 constexpr int tile = 16;
 __global__ void gemm_tiled_kernel(const float *a, const float *b, float *c, int m, int k, int n) {
+    /// Shared storage belongs to one thread block; each element is loaded cooperatively.
     __shared__ float as[tile][tile], bs[tile][tile];
+    /// A 16x16 block gives one output element to each (x,y) thread.
     const int x = threadIdx.x, y = threadIdx.y;
+    /// Block coordinates select the tile; local coordinates select a cell within it.
     const int col = blockIdx.x * tile + x, row = blockIdx.y * tile + y;
     float sum = 0;
+    /// Sweep the shared K dimension in chunks of 16, including a partial final tile.
     for (int base = 0; base < k; base += tile) {
+        /// A uses row-major row*k+column addressing. Out-of-bounds edge cells become zero.
         as[y][x] = row < m && base + x < k ? a[row * k + base + x] : 0;
+        /// B uses row-major row*n+column addressing; each block reuses the loaded values.
         bs[y][x] = col < n && base + y < k ? b[(base + y) * n + col] : 0;
+        /// Every thread must reach this barrier before any thread reads the shared tile.
         __syncthreads();
         for (int i = 0; i < tile; ++i)
+            /// One thread accumulates its own output cell's dot product in a register.
             sum += as[y][i] * bs[i][x];
+        /// Readers must finish before another loop iteration overwrites shared storage.
         __syncthreads();
     }
+    /// Extra threads at an edge participate in barriers but must not write outside C.
     if (row < m && col < n)
         c[row * n + col] = sum;
 }

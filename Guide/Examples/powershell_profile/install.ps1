@@ -2,7 +2,8 @@ param(
     [ValidateSet('Preview','Install','Remove')][string] $Action = 'Preview',
     [ValidateSet('AllHosts','CurrentHost')][string] $Scope = 'CurrentHost',
     [Parameter(Mandatory)][string] $Directory,
-    [string] $ProfilePath
+    [string] $ProfilePath,
+    [switch] $SessionAlias
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -109,5 +110,11 @@ function PowerShellProfileWriter {
     }
 }
 PowerShellProfileWriter
-# Optional session alias after loading the profile:
-# Set-Alias -Name gp -Value goto-proj -Scope Local
+# A function carries arguments and a body; an alias only names an existing command.
+# Dot-source this installer with -SessionAlias to affect the caller's session.
+if ($SessionAlias) {
+    # Capture this invocation's directory rather than borrowing a mutable caller variable.
+    $navigate = { Set-Location -LiteralPath $Directory -ErrorAction Stop }.GetNewClosure()
+    Set-Item -Path Function:goto-proj -Value $navigate
+    Set-Alias -Name gp -Value goto-proj -Scope Local
+}
