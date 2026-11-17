@@ -1,0 +1,23 @@
+[
+  {"id":"S01","title":"Swift language guide and ARC","url":"https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/","scope":"Core language ownership rules"},
+  {"id":"S02","title":"Swift 6 concurrency migration guide","url":"https://www.swift.org/migration/documentation/migrationguide/","scope":"Language mode isolation and Sendable checking"},
+  {"id":"S03","title":"Swift 6.2 release","url":"https://www.swift.org/blog/swift-6.2-released/","scope":"Version gates for Span InlineArray and concurrency changes"},
+  {"id":"S04","title":"Swift 6.4 release","url":"https://www.swift.org/blog/swift-6.4-released/","scope":"Optional later compiler features and interop additions"},
+  {"id":"S05","title":"Swift runtime reference count implementation","url":"https://github.com/swiftlang/swift/blob/main/stdlib/public/SwiftShims/swift/shims/RefCount.h","scope":"Implementation study to be pinned to a compiler commit in the chapter"},
+  {"id":"S06","title":"SwiftUI Observation migration","url":"https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro","scope":"Observation state and deployment availability"},
+  {"id":"S07","title":"Foundation URLSession","url":"https://developer.apple.com/documentation/foundation/urlsession","scope":"HTTP WebSocket transfer and delegate lifecycle"},
+  {"id":"S08","title":"Foundation Process","url":"https://developer.apple.com/documentation/foundation/process","scope":"Process ownership launch and inherited sandbox"},
+  {"id":"S09","title":"Apple Background Tasks","url":"https://developer.apple.com/documentation/backgroundtasks","scope":"System scheduled work and foreground continuation"},
+  {"id":"S10","title":"App Sandbox incoming network entitlement","url":"https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.network.server","scope":"Sandboxed listening sockets on macOS"},
+  {"id":"S11","title":"Keychain services","url":"https://developer.apple.com/documentation/security/keychain-services","scope":"Credential storage and item operations"},
+  {"id":"S12","title":"SQLite C interface","url":"https://sqlite.org/c3ref/intro.html","scope":"Connection statement and transaction contracts"},
+  {"id":"S13","title":"HTTP 1.1 RFC 9112","url":"https://www.rfc-editor.org/rfc/rfc9112","scope":"Message framing and parser boundaries"},
+  {"id":"S14","title":"WebSocket RFC 6455","url":"https://www.rfc-editor.org/rfc/rfc6455","scope":"Handshake masking frames and closing"},
+  {"id":"S15","title":"WHATWG server sent events","url":"https://html.spec.whatwg.org/multipage/server-sent-events.html","scope":"Incremental event framing and reconnect fields"},
+  {"id":"S16","title":"OAuth 2 security RFC 9700","url":"https://www.rfc-editor.org/rfc/rfc9700","scope":"Authentication pipeline threat model and token handling"},
+  {"id":"S17","title":"gRPC Swift 2 project","url":"https://github.com/grpc/grpc-swift-2","scope":"Pinned package APIs and generated client integration"},
+  {"id":"S18","title":"Mixing Swift and C++","url":"https://www.swift.org/documentation/cxx-interop/","scope":"Header imports ownership and reverse interoperability"},
+  {"id":"S19","title":"C++ interoperability constraints","url":"https://www.swift.org/documentation/cxx-interop/status/","scope":"Compiler standard library and feature limitations"},
+  {"id":"S20","title":"Mixed language project setup","url":"https://www.swift.org/documentation/cxx-interop/project-build-setup/","scope":"SwiftPM Xcode compiler flags and generated headers"},
+  {"id":"S21","title":"Creating an XCFramework","url":"https://developer.apple.com/documentation/xcode/creating-a-multi-platform-binary-framework-bundle","scope":"Platform variants archive and binary packaging"}
+]
