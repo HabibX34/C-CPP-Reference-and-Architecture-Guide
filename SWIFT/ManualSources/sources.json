@@ -1,0 +1,392 @@
+[
+  {
+    "id": "S01",
+    "title": "Swift language guide and ARC",
+    "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/",
+    "scope": "Core language ownership rules"
+  },
+  {
+    "id": "S02",
+    "title": "Swift 6 concurrency migration guide",
+    "url": "https://www.swift.org/migration/documentation/migrationguide/",
+    "scope": "Language mode isolation and Sendable checking"
+  },
+  {
+    "id": "S03",
+    "title": "Swift 6.2 release",
+    "url": "https://www.swift.org/blog/swift-6.2-released/",
+    "scope": "Version gates for Span InlineArray and concurrency changes"
+  },
+  {
+    "id": "S04",
+    "title": "Swift 6.4 release",
+    "url": "https://www.swift.org/blog/swift-6.4-released/",
+    "scope": "Optional later compiler features and interop additions"
+  },
+  {
+    "id": "S05",
+    "title": "Swift runtime reference count implementation",
+    "url": "https://github.com/swiftlang/swift/blob/f79ab15f11ffea6cad859da22b17da6cd9252167/stdlib/public/SwiftShims/swift/shims/RefCount.h",
+    "scope": "Pinned Swift 6.0 runtime implementation study commit f79ab15f11ffea6cad859da22b17da6cd9252167"
+  },
+  {
+    "id": "S06",
+    "title": "SwiftUI Observation migration",
+    "url": "https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro",
+    "scope": "Observation state and deployment availability"
+  },
+  {
+    "id": "S07",
+    "title": "Foundation URLSession",
+    "url": "https://developer.apple.com/documentation/foundation/urlsession",
+    "scope": "HTTP WebSocket transfer and delegate lifecycle"
+  },
+  {
+    "id": "S08",
+    "title": "Foundation Process",
+    "url": "https://developer.apple.com/documentation/foundation/process",
+    "scope": "Process ownership launch and inherited sandbox"
+  },
+  {
+    "id": "S09",
+    "title": "Apple Background Tasks",
+    "url": "https://developer.apple.com/documentation/backgroundtasks",
+    "scope": "System scheduled work and foreground continuation"
+  },
+  {
+    "id": "S10",
+    "title": "App Sandbox incoming network entitlement",
+    "url": "https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.network.server",
+    "scope": "Sandboxed listening sockets on macOS"
+  },
+  {
+    "id": "S11",
+    "title": "Keychain services",
+    "url": "https://developer.apple.com/documentation/security/keychain-services",
+    "scope": "Credential storage and item operations"
+  },
+  {
+    "id": "S12",
+    "title": "SQLite C interface",
+    "url": "https://sqlite.org/c3ref/intro.html",
+    "scope": "Connection statement and transaction contracts"
+  },
+  {
+    "id": "S13",
+    "title": "HTTP 1.1 RFC 9112",
+    "url": "https://www.rfc-editor.org/rfc/rfc9112",
+    "scope": "Message framing and parser boundaries"
+  },
+  {
+    "id": "S14",
+    "title": "WebSocket RFC 6455",
+    "url": "https://www.rfc-editor.org/rfc/rfc6455",
+    "scope": "Handshake masking frames and closing"
+  },
+  {
+    "id": "S15",
+    "title": "WHATWG server sent events",
+    "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+    "scope": "Incremental event framing and reconnect fields"
+  },
+  {
+    "id": "S16",
+    "title": "OAuth 2 security RFC 9700",
+    "url": "https://www.rfc-editor.org/rfc/rfc9700",
+    "scope": "Authentication pipeline threat model and token handling"
+  },
+  {
+    "id": "S17",
+    "title": "gRPC Swift 2 project",
+    "url": "https://github.com/grpc/grpc-swift-2",
+    "scope": "Pinned package APIs and generated client integration"
+  },
+  {
+    "id": "S18",
+    "title": "Mixing Swift and C++",
+    "url": "https://www.swift.org/documentation/cxx-interop/",
+    "scope": "Header imports ownership and reverse interoperability"
+  },
+  {
+    "id": "S19",
+    "title": "C++ interoperability constraints",
+    "url": "https://www.swift.org/documentation/cxx-interop/status/",
+    "scope": "Compiler standard library and feature limitations"
+  },
+  {
+    "id": "S20",
+    "title": "Mixed language project setup",
+    "url": "https://www.swift.org/documentation/cxx-interop/project-build-setup/",
+    "scope": "SwiftPM Xcode compiler flags and generated headers"
+  },
+  {
+    "id": "S21",
+    "title": "Creating an XCFramework",
+    "url": "https://developer.apple.com/documentation/xcode/creating-a-multi-platform-binary-framework-bundle",
+    "scope": "Platform variants archive and binary packaging"
+  },
+  {
+    "id": "S22",
+    "title": "Swift language reference",
+    "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/",
+    "scope": "Language syntax and ownership"
+  },
+  {
+    "id": "S23",
+    "title": "Swift ABI type layout",
+    "url": "https://github.com/swiftlang/swift/blob/main/docs/ABI/TypeLayout.rst",
+    "scope": "Layout resilience and representations"
+  },
+  {
+    "id": "S24",
+    "title": "Swift heap object runtime",
+    "url": "https://github.com/swiftlang/swift/blob/f79ab15f11ffea6cad859da22b17da6cd9252167/stdlib/public/SwiftShims/swift/shims/HeapObject.h",
+    "scope": "Pinned native object implementation"
+  },
+  {
+    "id": "S25",
+    "title": "Swift unsafe pointer documentation",
+    "url": "https://developer.apple.com/documentation/swift/unsafemutablepointer",
+    "scope": "Allocation initialization and deallocation"
+  },
+  {
+    "id": "S26",
+    "title": "Swift Evolution memory facilities",
+    "url": "https://github.com/swiftlang/swift-evolution/tree/main/proposals",
+    "scope": "SE-0447 SE-0453 SE-0519 SE-0524 SE-0527 lifetime facilities"
+  },
+  {
+    "id": "S27",
+    "title": "Swift concurrency runtime behavior",
+    "url": "https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/runtimebehavior/",
+    "scope": "Bounded task groups and cooperative execution"
+  },
+  {
+    "id": "S28",
+    "title": "Swift complete concurrency checking",
+    "url": "https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/enabledataracesafety/",
+    "scope": "Compiler checking versus language mode"
+  },
+  {
+    "id": "S29",
+    "title": "SwiftUI App and Scene",
+    "url": "https://developer.apple.com/documentation/swiftui/app",
+    "scope": "Application composition and scenes"
+  },
+  {
+    "id": "S30",
+    "title": "Service Management",
+    "url": "https://developer.apple.com/documentation/servicemanagement/smappservice",
+    "scope": "macOS supported login/service registration"
+  },
+  {
+    "id": "S31",
+    "title": "Observation framework",
+    "url": "https://developer.apple.com/documentation/observation",
+    "scope": "Dependency tracking and model observation"
+  },
+  {
+    "id": "S32",
+    "title": "SwiftUI NavigationStack",
+    "url": "https://developer.apple.com/documentation/swiftui/navigationstack",
+    "scope": "Typed navigation ownership"
+  },
+  {
+    "id": "S33",
+    "title": "Apple associated domains",
+    "url": "https://developer.apple.com/documentation/xcode/supporting-associated-domains",
+    "scope": "Universal link association and deployment"
+  },
+  {
+    "id": "S34",
+    "title": "SwiftUI Canvas",
+    "url": "https://developer.apple.com/documentation/swiftui/canvas",
+    "scope": "Immediate drawing surface"
+  },
+  {
+    "id": "S35",
+    "title": "Metal resource synchronization",
+    "url": "https://developer.apple.com/documentation/metal/synchronizing-cpu-and-gpu-work",
+    "scope": "CPU GPU ownership and storage modes"
+  },
+  {
+    "id": "S36",
+    "title": "UIViewRepresentable",
+    "url": "https://developer.apple.com/documentation/swiftui/uiviewrepresentable",
+    "scope": "Native bridge lifecycle and layout"
+  },
+  {
+    "id": "S37",
+    "title": "SwiftData",
+    "url": "https://developer.apple.com/documentation/swiftdata",
+    "scope": "Models contexts and migration"
+  },
+  {
+    "id": "S38",
+    "title": "SQLite transactions and WAL",
+    "url": "https://sqlite.org/wal.html",
+    "scope": "WAL concurrency and checkpointing"
+  },
+  {
+    "id": "S39",
+    "title": "URLProtocol",
+    "url": "https://developer.apple.com/documentation/foundation/urlprotocol",
+    "scope": "Deterministic transport interception"
+  },
+  {
+    "id": "S40",
+    "title": "HTTP semantics RFC 9110",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110",
+    "scope": "Methods status retry and idempotency"
+  },
+  {
+    "id": "S41",
+    "title": "Encoding and decoding custom types",
+    "url": "https://developer.apple.com/documentation/foundation/archives_and_serialization/encoding_and_decoding_custom_types",
+    "scope": "Codable containers and strategies"
+  },
+  {
+    "id": "S42",
+    "title": "SwiftProtobuf",
+    "url": "https://github.com/apple/swift-protobuf",
+    "scope": "Generated message interfaces"
+  },
+  {
+    "id": "S43",
+    "title": "Protocol Buffers encoding",
+    "url": "https://protobuf.dev/programming-guides/encoding/",
+    "scope": "Tags varints wire types and lengths"
+  },
+  {
+    "id": "S44",
+    "title": "gRPC Swift 2 tagged examples",
+    "url": "https://github.com/grpc/grpc-swift-2/tree/2.4.4/Examples",
+    "scope": "Verified v2 client service and streaming API shapes"
+  },
+  {
+    "id": "S45",
+    "title": "Apple trust evaluation",
+    "url": "https://developer.apple.com/documentation/security/performing-manual-server-trust-authentication",
+    "scope": "Trust policies and hostname validation"
+  },
+  {
+    "id": "S46",
+    "title": "OAuth PKCE RFC 7636",
+    "url": "https://www.rfc-editor.org/rfc/rfc7636",
+    "scope": "Authorization-code proof-key exchange"
+  },
+  {
+    "id": "S47",
+    "title": "JSON Web Token RFC 7519",
+    "url": "https://www.rfc-editor.org/rfc/rfc7519",
+    "scope": "Claims and validation context"
+  },
+  {
+    "id": "S48",
+    "title": "POSIX system interfaces",
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/contents.html",
+    "scope": "Sockets descriptors pipes mappings and process ownership"
+  },
+  {
+    "id": "S49",
+    "title": "Darwin kqueue manual",
+    "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/kqueue.2.html",
+    "scope": "Darwin readiness semantics"
+  },
+  {
+    "id": "S50",
+    "title": "Linux epoll interface",
+    "url": "https://man7.org/linux/man-pages/man7/epoll.7.html",
+    "scope": "Linux readiness backend"
+  },
+  {
+    "id": "S51",
+    "title": "Apple app groups",
+    "url": "https://developer.apple.com/documentation/xcode/configuring-app-groups",
+    "scope": "Shared-container entitlements"
+  },
+  {
+    "id": "S52",
+    "title": "Apple XPC",
+    "url": "https://developer.apple.com/documentation/xpc",
+    "scope": "Structured service boundaries"
+  },
+  {
+    "id": "S53",
+    "title": "POSIX shared memory",
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/shm_open.html",
+    "scope": "Shared-memory object and mapping lifetimes"
+  },
+  {
+    "id": "S54",
+    "title": "POSIX spawn",
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/posix_spawn.html",
+    "scope": "Spawn attributes file actions and errors"
+  },
+  {
+    "id": "S55",
+    "title": "Swift Subprocess",
+    "url": "https://github.com/swiftlang/swift-subprocess",
+    "scope": "Optional structured subprocess package"
+  },
+  {
+    "id": "S56",
+    "title": "Apple code signing guide",
+    "url": "https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Introduction/Introduction.html",
+    "scope": "Code identity and helper deployment"
+  },
+  {
+    "id": "S57",
+    "title": "Dispatch sources",
+    "url": "https://developer.apple.com/documentation/dispatch/dispatchsource",
+    "scope": "Readiness source cancellation and queue ownership"
+  },
+  {
+    "id": "S58",
+    "title": "C++ memory model",
+    "url": "https://eel.is/c++draft/atomics.order",
+    "scope": "Acquire release ordering and atomic semantics"
+  },
+  {
+    "id": "S59",
+    "title": "Clang module maps",
+    "url": "https://clang.llvm.org/docs/Modules.html",
+    "scope": "Header modules and import boundaries"
+  },
+  {
+    "id": "S60",
+    "title": "Swift C interoperability",
+    "url": "https://developer.apple.com/documentation/swift/using-imported-c-functions-in-swift",
+    "scope": "Imported C declarations and pointer contracts"
+  },
+  {
+    "id": "S61",
+    "title": "Swift AsyncThrowingStream",
+    "url": "https://developer.apple.com/documentation/swift/asyncthrowingstream",
+    "scope": "Buffering termination and yields"
+  },
+  {
+    "id": "S62",
+    "title": "Swift checked continuations",
+    "url": "https://developer.apple.com/documentation/swift/withcheckedthrowingcontinuation(isolation:function:_:)",
+    "scope": "Checked continuation contracts"
+  },
+  {
+    "id": "S63",
+    "title": "Swift package manifest reference",
+    "url": "https://docs.swift.org/package-manager/PackageDescription/PackageDescription.html",
+    "scope": "Targets language settings and binary checksums"
+  },
+  {
+    "id": "S64",
+    "title": "CMake Apple platform variables",
+    "url": "https://cmake.org/cmake/help/latest/variable/CMAKE_OSX_SYSROOT.html",
+    "scope": "SDK architectures and deployment configuration"
+  },
+  {
+    "id": "S65",
+    "title": "Apple notarization",
+    "url": "https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution",
+    "scope": "Distribution signing notarization and validation"
+  }
+]

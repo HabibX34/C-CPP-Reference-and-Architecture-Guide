@@ -1,0 +1,24 @@
+{
+  "edition": "complete-reference",
+  "revision": "1.0",
+  "date": "2026-11-21",
+  "index_complete": true,
+  "counts": {
+    "pillars": 5,
+    "sections": 22,
+    "categories": 95,
+    "reference_entries": 469
+  },
+  "implementation_status": {
+    "pillar_01": "generated",
+    "pillar_02": "generated",
+    "pillar_03": "generated",
+    "pillar_04": "generated",
+    "pillar_05": "generated"
+  },
+  "platform_validation": {
+    "linux_native": "passed",
+    "swift_apple": "not_run_compiler_sdk_unavailable"
+  },
+  "source_files": 45
+}

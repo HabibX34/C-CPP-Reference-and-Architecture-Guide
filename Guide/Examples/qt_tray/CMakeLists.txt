@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(reference_qt LANGUAGES CXX)
+find_package(Qt6 CONFIG REQUIRED COMPONENTS Widgets)
+add_executable(qt_tray main.cpp)
+target_compile_features(qt_tray PRIVATE cxx_std_20)
+target_link_libraries(qt_tray PRIVATE Qt6::Widgets)

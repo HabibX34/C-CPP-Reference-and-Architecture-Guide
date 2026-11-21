@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(reference_sdl_gpu LANGUAGES CXX)
+find_package(SDL3 3.2 CONFIG REQUIRED)
+add_executable(gpu_demo main.cpp)
+target_compile_features(gpu_demo PRIVATE cxx_std_20)
+target_link_libraries(gpu_demo PRIVATE SDL3::SDL3)

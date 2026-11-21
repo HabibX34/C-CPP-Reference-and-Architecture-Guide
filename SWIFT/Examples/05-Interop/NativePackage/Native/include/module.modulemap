@@ -1,0 +1,4 @@
+module CNative {
+    header "guide.h"
+    export *
+}

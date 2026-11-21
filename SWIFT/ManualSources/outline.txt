@@ -1,0 +1,593 @@
+# P pillar | S section | C category | E platform API or language feature | D reference design
+# IDs are assigned by position within a category and remain stable after publication.
+P|01|Core Swift Foundations Memory Runtime and Structured Concurrency
+S|1.1|Memory Model and Core Language Contracts
+C|Value semantics and type construction
+E|struct and memberwise initialization
+E|enum and associated values
+E|Optional and pattern matching
+E|closures escaping captures and function values
+C|Storage layout and ABI boundaries
+E|MemoryLayout<T>.size
+E|MemoryLayout<T>.stride and alignment
+E|MemoryLayout<T>.offset(of:)
+E|withExtendedLifetime(_:_:)
+E|value semantics versus stack and heap placement
+C|Copy on write and contiguous storage
+E|Array and ContiguousArray
+E|Dictionary and Set storage behavior
+E|String UTF8View and Unicode boundaries
+E|isKnownUniquelyReferenced(_:)
+E|ManagedBuffer and ManagedBufferPointer
+D|CopyOnWriteBuffer and uniqueness checks
+C|Generics existentials and resilience
+E|protocol associatedtype and generic constraints
+E|some and any with witness dispatch
+E|@frozen and library evolution
+E|@inlinable and @usableFromInline
+C|Ownership exclusivity and errors
+E|inout and exclusive access enforcement
+E|borrowing consuming and consume
+E|Copyable and noncopyable types
+E|throws typed throws and Result
+E|defer and deterministic cleanup
+C|Numeric and byte order contracts
+E|FixedWidthInteger and overflow reporting
+E|bigEndian littleEndian and byteSwapped
+E|Float Double and finite value validation
+E|checked sizes offsets and integer conversions
+S|1.2|ARC Internals and Object Lifetimes
+C|Strong ownership and destruction
+E|class initialization and strong references
+E|deinit and the final release
+E|retain cycles across object graphs
+E|autoreleasepool(invoking:)
+C|Weak and unowned references
+E|weak references and zeroing behavior
+E|unowned references and lifetime preconditions
+E|unowned unsafe and explicit risk boundaries
+E|closure capture lists and nested task captures
+C|Runtime representation and diagnostics
+E|heap object headers and metadata pointers
+E|inline reference counts and side tables
+E|swift_retain and swift_release implementation study
+E|weak runtime operations implementation study
+E|Allocations Leaks and Memory Graph diagnostics
+C|Unmanaged and Core Foundation ownership
+E|Unmanaged.passRetained(_:)
+E|Unmanaged.passUnretained(_:)
+E|takeRetainedValue() and takeUnretainedValue()
+E|toOpaque() and fromOpaque(_:)
+E|CF ownership annotations and allocator pairing
+S|1.3|Unsafe Memory Raw Buffers and Lifetime Checked Views
+C|Typed allocation and initialization state
+E|UnsafePointer<Pointee>
+E|UnsafeMutablePointer.allocate(capacity:)
+E|initialize(to:) and initialize(repeating:count:)
+E|move() deinitialize(count:) and deallocate()
+C|Raw memory and binding
+E|UnsafeRawPointer and UnsafeMutableRawPointer
+E|load(as:) and loadUnaligned(as:)
+E|storeBytes(of:as:) and copyMemory(from:byteCount:)
+E|bindMemory(to:capacity:) and assumingMemoryBound(to:)
+E|alignment provenance and initialized memory rules
+C|Buffer views and temporary borrows
+E|UnsafeBufferPointer and UnsafeMutableBufferPointer
+E|UnsafeRawBufferPointer and UnsafeMutableRawBufferPointer
+E|withUnsafePointer(to:_:) and withUnsafeMutablePointer(to:_:)
+E|withUnsafeBytes(of:_:) and withUnsafeMutableBytes(of:_:)
+E|withUnsafeTemporaryAllocation(of:capacity:_:)
+C|Foundation bytes and C strings
+E|Data.withUnsafeBytes(_:)
+E|Data.withUnsafeMutableBytes(_:)
+E|String.withCString(_:)
+E|String(decoding:as:) and validated UTF8 decoding
+E|pointer escape across await and callback boundaries
+C|Version gated safe memory facilities
+E|Span and MutableSpan|Swift 6.2+
+E|RawSpan and MutableRawSpan|Swift 6.2+
+E|InlineArray|Swift 6.2+
+E|nonescapable types and lifetime dependencies|Swift 6.2+
+E|withTemporaryAllocation|Swift 6.4+
+E|Ref and MutableRef borrowed values|Swift 6.4+
+E|UniqueBox and UniqueArray ownership|Swift 6.4+
+E|Iterable and borrowing iteration|Swift 6.4+
+S|1.4|Swift 6 Structured Concurrency and Actor Runtime
+C|Tasks suspension and cancellation
+E|async await and suspension records
+E|Task.init and Task.detached
+E|Task.cancel() isCancelled and checkCancellation()
+E|withTaskCancellationHandler(operation:onCancel:)
+E|Clock ContinuousClock and Task.sleep(for:)
+E|TaskPriority TaskLocal and task inheritance
+C|Structured child task lifetimes
+E|async let and scope exit
+E|withTaskGroup(of:returning:body:)
+E|withThrowingTaskGroup(of:returning:body:)
+E|TaskGroup.addTask next and cancelAll
+D|BoundedTaskMap and cooperative work admission
+C|Actors executors and reentrancy
+E|actor isolation and executor jobs
+E|actor reentrancy across await
+E|@MainActor and MainActor.run
+E|nonisolated isolated and isolated parameters
+E|SerialExecutor and custom executor requirements
+D|ActorTransaction with generation validation
+C|Sendability and compiler configuration
+E|Sendable and @Sendable closures
+E|sending and region based isolation
+E|@unchecked Sendable audit boundaries
+E|@preconcurrency imports and migration diagnostics
+E|Swift 6 language mode and complete checking
+E|default isolation and @concurrent|Swift 6.2+
+C|Continuations and asynchronous sequences
+E|withCheckedContinuation(isolation:function:_:)
+E|withCheckedThrowingContinuation(isolation:function:_:)
+E|AsyncStream and AsyncThrowingStream
+E|Continuation.yield finish and onTermination
+D|OneShotCompletionGate and cancellation races
+D|BoundedEventChannel and overflow policy
+C|Runtime limits and verification
+E|cooperative thread pool and blocking hazards
+E|Task.yield() and priority inversion diagnostics
+E|withTaskCancellationShield|Swift 6.4+
+E|asynchronous defer cleanup|Swift 6.4+
+E|Swift Testing XCTest and deterministic clocks
+E|Thread Sanitizer and actor race diagnostics
+P|02|Native App Architecture and UI Engineering
+S|2.1|App Scene and Background Lifecycle
+C|Launch construction and dependency ownership
+E|@main App and Scene
+E|WindowGroup and scene identity
+E|UIApplicationDelegateAdaptor|iOS
+E|NSApplicationDelegateAdaptor|macOS
+D|AppCompositionRoot and launch dependency graph
+C|Scene transitions and restoration
+E|ScenePhase and scenePhase environment
+E|task(id:priority:_:) and view cancellation
+E|onChange(of:initial:_:) and lifecycle ordering
+E|SceneStorage and per window restoration
+D|SceneSessionCoordinator and reconnect policy
+C|Background work and suspension
+E|BGTaskScheduler.register and submit|iOS
+E|BGAppRefreshTask and BGProcessingTask|iOS
+E|BGTask.expirationHandler and setTaskCompleted|iOS
+E|UIApplication.beginBackgroundTask and endBackgroundTask|iOS
+E|BGContinuedProcessingTask availability and limits|SDK gated
+C|Desktop helpers and launch observability
+E|SMAppService and login item registration|macOS
+E|Logger and OSSignposter
+E|MetricKit launch and resource diagnostics|SDK gated
+D|LaunchPhaseTrace and startup budget
+S|2.2|Declarative UI State and Observation
+C|Observable model ownership
+E|@Observable and @ObservationIgnored
+E|@State and observable reference ownership
+E|@Bindable and projected bindings
+E|@Environment and environment(_:)
+E|Binding get set and transaction
+C|Identity invalidation and transactions
+E|View.body and dependency tracking
+E|ForEach id and stable collection identity
+E|EquatableView and equatable()
+E|Transaction withAnimation and animation(_:value:)
+D|RenderState and immutable view snapshots
+C|Actor isolated app state
+D|MainActorStore and explicit state transitions
+D|LoadState and cancellation aware requests
+D|GenerationToken and stale response rejection
+D|StateReducer and side effect boundaries
+C|Compatibility and state testing
+E|ObservableObject @Published and @StateObject
+E|@ObservedObject and @EnvironmentObject
+E|withObservationTracking(_:onChange:)
+D|ObservationContractTests and update counts
+S|2.3|Modular Architecture Navigation and Deep Links
+C|Package and dependency boundaries
+D|Domain Application Infrastructure and UI modules
+D|Repository protocols and dependency injection
+D|MVVM model lifetime and coordinator ownership
+D|UseCase and transport independent errors
+C|Typed navigation and presentation
+E|NavigationStack and NavigationPath
+E|navigationDestination(for:destination:)
+E|sheet(item:onDismiss:content:) and presentation identity
+E|openWindow and desktop scene routing|macOS
+D|Route enum and NavigationCoordinator
+C|External routes and authentication redirects
+E|URLComponents and URLQueryItem
+E|onOpenURL(perform:)
+E|NSUserActivity and universal links
+D|DeepLinkParser and allowlisted routes
+D|PendingRoute and authenticated navigation
+C|Restoration and architectural tests
+E|NavigationPath.CodableRepresentation
+D|RouteMigration and restoration versioning
+D|NavigationContractTests and malformed URLs
+D|ModuleDependencyTests and preview fixtures
+S|2.4|Rendering Performance Metal and Native View Bridges
+C|SwiftUI rendering surfaces
+E|Canvas and GraphicsContext
+E|TimelineView and animation schedules
+E|drawingGroup and compositingGroup
+D|DirtyRegionPolicy and update coalescing
+C|Metal rendering ownership
+E|MTLCreateSystemDefaultDevice()
+E|MTKView and MTKViewDelegate
+E|MTLBuffer storage modes and CPU visibility
+E|MTLCommandQueue and MTLCommandBuffer completion
+D|FrameResources and bounded frames in flight
+C|UIKit and AppKit integration
+E|UIViewRepresentable and makeCoordinator()|iOS
+E|UIViewControllerRepresentable|iOS
+E|NSViewRepresentable|macOS
+E|NSViewControllerRepresentable|macOS
+E|update dismantle and delegate ownership
+C|Responsiveness and accessibility verification
+E|Instruments Time Profiler and animation hitches
+E|os_signpost event correlation
+E|accessibility labels Dynamic Type and reduced motion
+D|RenderPerformanceTests and native bridge teardown
+S|2.5|Persistence SQLite and Secure Storage
+C|SwiftData model and context ownership
+E|@Model and model identity
+E|ModelContainer and ModelConfiguration
+E|ModelContext fetch insert delete and save
+E|@Query FetchDescriptor and Predicate
+E|@ModelActor and background persistence
+C|SQLite connection and statement lifecycle
+E|sqlite3_open_v2 and sqlite3_close_v2
+E|sqlite3_prepare_v3 and sqlite3_finalize
+E|sqlite3_bind functions and SQLITE_TRANSIENT
+E|sqlite3_step and sqlite3_column functions
+E|sqlite3_reset and sqlite3_clear_bindings
+C|Transactions schema and contention
+E|sqlite3_exec and transaction boundaries
+E|sqlite3_busy_timeout and cancellation
+E|WAL journaling checkpointing and durability
+E|VersionedSchema and SchemaMigrationPlan
+D|MigrationFixtureTests and rollback recovery
+C|Keychain ownership and access control
+E|SecItemAdd and SecItemCopyMatching
+E|SecItemUpdate and SecItemDelete
+E|kSecAttrAccessible and access groups
+E|SecAccessControlCreateWithFlags
+D|KeychainTokenStore and typed status errors
+C|Files and persistent data protection
+E|FileManager container URLs and app groups
+E|Data.write(to:options:) and atomic replacement
+E|file protection classes and backup exclusion
+D|PersistenceContractTests and secret redaction
+P|03|Remote Server Integration and Network Layer Architecture
+S|3.1|HTTP REST Client Engine and Request Lifecycles
+C|Requests sessions and transfer ownership
+E|URLRequest headers body and HTTP method
+E|URLSessionConfiguration default ephemeral and background
+E|URLSession.data(for:delegate:)
+E|URLSession.upload(for:from:delegate:)
+E|URLSession.download(for:delegate:)
+C|Response contracts and caching
+E|HTTPURLResponse and bounded status handling
+E|URLCache and cache policy
+E|URLSessionDelegate redirect and challenge hooks
+E|URLSessionTaskMetrics and transaction timings
+D|HTTPClient and typed endpoint definitions
+C|Retries deadlines and cancellation
+D|RetryPolicy and idempotency classification
+D|RetryAfterParser and jittered backoff
+D|RequestBudget and end to end deadlines
+D|IdempotencyKey and replayable upload bodies
+D|RateLimiterActor and bounded admission
+C|Deterministic transport verification
+E|URLProtocol canInit canonicalRequest startLoading stopLoading
+E|URLSessionConfiguration.protocolClasses
+D|ScriptedHTTPTransport and virtual clock
+D|HTTPContractTests including cancellation and redirects
+S|3.2|Serialization Codable Protobuf and Binary Payloads
+C|Codable construction and schema errors
+E|Encodable Decodable and Codable
+E|CodingKeys and keyed containers
+E|UnkeyedDecodingContainer and single value containers
+E|DecodingError and codingPath
+E|JSONEncoder and JSONDecoder strategies
+C|Wire compatibility and resource budgets
+D|VersionedEnvelope and unknown field policy
+D|BoundedDecoder and nesting limits
+D|NumericWireContract and integer precision
+D|DateWireContract and canonical timestamp handling
+C|Protocol Buffers and generated messages
+E|SwiftProtobuf.Message
+E|serializedData() and init(serializedBytes:)
+E|proto field numbers wire types and varints
+E|oneof unknown fields and schema evolution
+D|ProtobufRoundTripTests and golden vectors
+C|Binary encoding without layout assumptions
+D|ByteCursor and checked range arithmetic
+D|BigEndianCodec and unaligned fields
+D|UTF8FieldValidator and bounded strings
+D|BinaryGoldenTests and cross language fixtures
+S|3.3|WebSockets SSE and gRPC Streaming
+C|WebSocket task lifecycle
+E|URLSession.webSocketTask(with:)
+E|URLSessionWebSocketTask.Message
+E|URLSessionWebSocketTask.send and receive
+E|sendPing(pongReceiveHandler:)
+E|cancel(with:reason:) and close codes
+C|Server sent event framing
+E|URLSession.bytes(for:delegate:)
+E|URLSession.AsyncBytes and lines
+D|SSEDecoder with incremental UTF8 framing
+D|SSEReconnectState and Last Event ID
+D|SSEFramingTests with every byte split
+C|gRPC Swift transport and generated clients
+E|GRPCClient and connection lifecycle|Package pinned
+E|HTTP2ClientTransport.Posix|Package pinned
+E|SwiftProtobuf generated RPC messages|Package pinned
+E|RPCError status metadata and deadlines|Package pinned
+D|GRPCStreamingAdapter and cancellation propagation
+C|Application stream ownership
+D|TransportHub actor and reconnect state
+E|NWPathMonitor and path update limitations
+D|StreamBudget and bounded buffering
+D|StreamSubscription and deterministic termination
+D|StreamContractTests and slow consumer behavior
+S|3.4|TLS Transport Security and Authentication
+C|System trust and optional pinning
+E|URLSessionDelegate authentication challenges
+E|SecTrustEvaluateWithError
+E|SecCertificateCopyData and SecKeyCopyExternalRepresentation
+D|PinSet and key rotation overlap
+D|TrustEvaluationTests and expiry fixtures
+C|App Transport Security and local exceptions
+E|NSAppTransportSecurity configuration
+E|NSAllowsLocalNetworking and scoped exceptions
+E|Network.framework NWProtocolTLS.Options
+E|TLS hostname validation and trust failure propagation
+C|OAuth login and token refresh
+E|ASWebAuthenticationSession and callback handling
+D|PKCEGenerator and state nonce validation
+E|SecRandomCopyBytes and bounded random material
+E|CryptoKit.SHA256 and PKCE challenge encoding
+D|TokenRefreshActor and single flight refresh
+D|AuthenticatedClient and one retry after refresh
+D|CredentialStore and refresh token lifecycle
+C|JWT boundaries and diagnostics
+D|JWTClaims and untrusted decoding boundaries
+D|ServerValidationContract for signature issuer audience and expiry
+D|AuthFailureClassifier and logout transitions
+D|NetworkLogRedactor and private diagnostics
+D|AuthenticationRaceTests and refresh cancellation
+P|04|Local C and C++ Servers IPC and Loopback Networking
+S|4.1|Local C and C++ Microserver Design
+C|Socket construction and loopback binding
+E|socket bind listen and getsockname
+E|sockaddr_in and explicit 127.0.0.1 binding
+E|accept and descriptor ownership
+E|fcntl O_NONBLOCK and FD_CLOEXEC
+E|setsockopt SO_NOSIGPIPE and MSG_NOSIGNAL|Platform gated
+C|Kernel readiness and bounded connection state
+E|kqueue and kevent|Darwin
+E|epoll_create1 epoll_ctl and epoll_wait|Linux backend only
+E|recv send short transfers EINTR and EAGAIN
+D|ConnectionTable and per connection budgets
+D|GracefulShutdown and listener retirement
+C|HTTP parsing and WebSocket upgrade
+D|HTTP1Parser and bounded header scanning
+D|ContentLengthPolicy and transfer encoding validation
+D|HTTPRouter and framed response writer
+D|WebSocketHandshake and RFC 6455 masking
+D|WebSocketFrameDecoder and control frame rules
+C|Discovery authorization and Swift access
+E|NWConnection NWEndpoint and NWParameters
+E|NWConnection.start(queue:) and cancel()
+E|NWConnection.send(content:completion:)
+E|NWConnection.receive minimum and maximum lengths
+E|NWListener lifecycle and listener states
+D|LaunchCapability and authenticated loopback requests
+D|ReadinessHandshake and ephemeral port discovery
+D|LocalServerIntegrationTests and slow clients
+S|4.2|Unix Sockets FIFOs Shared Memory and XPC
+C|Unix domain socket endpoints
+E|AF_UNIX sockaddr_un and socketpair
+E|Darwin sun_len and pathname limits
+E|chmod umask and endpoint cleanup
+E|getpeereid and peer credential validation|Darwin
+D|UnixSocketTransport and app group placement
+C|Named pipes and FIFO semantics
+E|mkfifo and open O_NONBLOCK
+E|FIFO reader writer ordering and EOF
+E|poll and DispatchSource read readiness
+E|SIGPIPE policy and broken peer handling
+D|FIFOTransport and owned path removal
+C|Shared memory mapping lifecycle
+E|shm_open ftruncate and descriptor ownership
+E|mmap protections flags and MAP_FAILED
+E|munmap close and shm_unlink
+D|SharedMemoryHeader and cross process layout
+D|SharedMemorySyncContract and capability probing
+C|App sandbox and supported service boundaries
+E|app group containers and entitlement checks
+E|NSXPCConnection NSXPCInterface and exported objects|macOS service design
+E|XPC interruption invalidation and allowed classes|macOS service design
+D|IPCTransportSelector and iOS capability limits
+D|IPCLifecycleTests and suspended peer recovery
+S|4.3|Subprocess Lifecycle and Native Binary Supervision
+C|Foundation process construction
+E|Process executableURL and arguments|macOS chapter scope
+E|Process environment and currentDirectoryURL|macOS chapter scope
+E|Process.run() and launch errors|macOS chapter scope
+E|Bundle executable location and embedded helper lookup|macOS
+E|sandbox inheritance and helper entitlements|macOS
+C|Termination supervision and cancellation
+E|Process.terminationHandler|macOS chapter scope
+E|terminationStatus and terminationReason|macOS chapter scope
+E|interrupt terminate and escalation policy|macOS chapter scope
+E|waitpid kill and process groups|POSIX host gated
+D|ProcessSupervisor and exactly one terminal result
+C|Readiness and application ownership
+D|BackendLaunchSpec and explicit argument vectors
+D|BackendReadinessProbe and startup timeout
+D|BackendLease and app termination cleanup
+D|BackendRestartPolicy and crash loop limits
+D|iOS EmbeddedBackend alternative to child processes
+C|Alternative process APIs and verification
+E|posix_spawn and posix_spawn_file_actions|macOS backend scope
+E|Subprocess.run and bounded output|Optional package pinned
+E|code signing validation and executable provenance|macOS
+D|ProcessFixtureTests for launch exit cancel and crash
+S|4.4|Standard Stream Redirection and Asynchronous Readers
+C|Pipe and file handle ownership
+E|Pipe fileHandleForReading and fileHandleForWriting
+E|Process standardInput standardOutput and standardError|macOS chapter scope
+E|FileHandle.readabilityHandler
+E|FileHandle.read(upToCount:) and write(contentsOf:)
+E|FileHandle.close() and half close semantics
+C|Nonblocking native reads
+E|read write and bounded retry loops
+E|DispatchSource.makeReadSource
+E|DispatchSource cancellation and descriptor close ordering
+D|AsyncPipeReader and serialized descriptor ownership
+D|AsyncStdinWriter and high water limits
+C|Stream decoding and flow control
+D|IncrementalUTF8Decoder and split code points
+D|LineFramer and binary safe capture
+D|OutputCapture and independent stdout stderr budgets
+D|StreamBackpressure and cancellation aware drain
+D|ExitAndEOFJoin and independent completion races
+C|Deadlock and lifecycle verification
+D|DualPipeFloodFixture and concurrent drains
+D|ChildWaitAdapter and blocking isolation
+D|PipeCancellationTests and late callbacks
+D|PipeMetrics and buffer accounting
+S|4.5|Binary Framing Ring Buffers and Real Time UI Streams
+C|Protocol envelope and size validation
+D|FrameHeader with version kind length and sequence
+D|LengthPrefixCodec and maximum payload budget
+D|FrameDecoder and partial prefix state
+D|ChecksumPolicy versus authenticated integrity
+D|ProtocolNegotiation and incompatible version errors
+C|Ring buffer storage and synchronization
+D|ByteRingBuffer and wraparound segments
+D|SPSCRing and acquire release publication
+D|CrossProcessAtomicABI and supported platform assumptions
+D|RingBackpressure and producer admission
+D|RingModelTests and overflow boundaries
+C|Swift decoding and UI delivery
+D|BorrowedFrame and retained storage lifetime
+D|BinaryEventDecoder and alignment independent loads
+D|UIEventCoalescer on MainActor
+D|FrameDropPolicy and newest state semantics
+D|StreamTimeline and presentation age
+C|Latency measurement and malformed inputs
+E|ContinuousClock and monotonic latency intervals
+D|LatencyHistogram and p50 p95 p99
+D|FramingFuzzHarness and bounded allocation checks
+D|CrossLanguageWireTests and golden byte fixtures
+D|ShutdownDrainTests and incomplete final frames
+P|05|Direct Swift C and C++ Interoperability and Native Bridges
+S|5.1|C ABI Imports Opaque Handles and Ownership
+C|Exported C contract
+E|extern "C" and C17 public headers
+E|stdint size_t nullability and fixed width ABI fields
+E|C enums status codes and bounded error buffers
+E|C allocator and deallocator pairs
+D|NativeApiV1 size and version negotiation
+C|Clang imports and module boundaries
+E|bridging headers and import visibility
+E|module.modulemap and umbrella headers
+E|Clang module name and header search paths
+E|OpaquePointer and imported incomplete structs
+E|UnsafeMutableRawPointer user contexts
+C|Swift wrappers around native ownership
+D|NativeHandle create retain release and close
+D|NativeOwnedBytes and copied result ownership
+E|withCString and pointer plus count arguments
+E|Data(bytes:count:) and explicit byte copying
+D|NativeStatusError and errno translation
+C|Swift exports and ABI verification
+E|@c and generated C declarations|Swift 6.4+
+E|@implementation and header defined exports|Swift 6.4+
+E|@_cdecl compatibility surface and underscored API limits
+E|symbol visibility nm and exported symbol lists
+D|CABISmokeTests and no exception crossing
+S|5.2|Native Swift and C++20 Interoperability
+C|Interop compiler and import configuration
+E|-cxx-interoperability-mode=default
+E|SwiftSetting.interoperabilityMode(.Cxx)
+E|cxxLanguageStandard and -Xcc -std=c++20
+E|Clang modules versus C++20 named modules
+E|CxxStdlib and consistent standard library selection
+C|C++ values and container ownership
+E|imported class constructors destructors and value semantics
+E|copy move and returned value lifetime rules
+E|std::string and explicit Swift String conversion
+E|std::vector and mutation invalidation
+E|container iteration and hidden deep copy diagnostics
+C|Borrowed references and shared native objects
+E|const references and lifetime annotations
+E|swift bridging annotations and imported reference types
+E|std::span and Swift Span bridging|Swift 6.4+
+D|NativeSharedOwner and retain release adapters
+D|BorrowedViewAudit and owner lifetime tests
+C|Errors reverse interop and versioning
+E|C++ exceptions and explicit noexcept bridge boundaries
+E|generated Swift C++ header and exportable type constraints
+E|-emit-clang-header-path and header include order
+E|SwiftPM reverse interop constraints and Xcode alternatives
+D|CxxInteropMatrixTests and ABI compatibility fixtures
+S|5.3|Native Callbacks Worker Threads and Swift Async Bridges
+C|C callbacks and context ownership
+E|@convention(c) and noncapturing function pointers
+E|Unmanaged callback context handoff
+D|CallbackRegistration and unregister ordering
+D|CallbackToken generation and stale callback rejection
+D|NativeWorker ownership and deterministic join
+C|Exactly once continuation completion
+E|withCheckedThrowingContinuation at native boundaries
+D|ContinuationGate with cancellation arbitration
+D|ImmediateCompletionFixture and synchronous callback races
+D|CancellationBeforeRegistrationFixture
+D|NativeErrorMapping and asynchronous completion
+C|Streaming callbacks and actor hops
+E|AsyncThrowingStream.Continuation bufferingPolicy
+E|yield result finish and onTermination
+D|NativeStreamAdapter and callback thread isolation
+D|MainActorEventSink and UI ownership
+D|BoundedCallbackQueue and dropped event metrics
+C|Teardown ordering and verification
+D|CallbackQuiescence and no callbacks after release
+D|WorkerShutdown without callback lock inversion
+D|CallbackRaceTests and repeated cancellation
+E|Address Sanitizer and Thread Sanitizer boundary checks
+E|Sendable audit for native handles and context boxes
+S|5.4|Swift Package Manager CMake and XCFramework Distribution
+C|Source package and mixed language targets
+E|Package.swift and swift tools version
+E|Swift C and C++ target separation
+E|publicHeadersPath cSettings cxxSettings and linkerSettings
+E|cLanguageStandard .c17 and cxxLanguageStandard .cxx20
+E|binaryTarget and artifact checksums
+C|CMake and compiler contract
+E|CMAKE_OSX_SYSROOT and platform SDK selection
+E|CMAKE_OSX_ARCHITECTURES and deployment targets
+E|CMakePresets and reproducible native configurations
+E|visibility compile definitions and transitive linkage
+D|NativeBuildManifest and toolchain provenance
+C|Apple archives and platform variants
+E|xcodebuild archive and generic destinations
+E|xcodebuild -create-xcframework
+E|device simulator and macOS variant separation
+E|lipo within one platform variant
+E|dSYM module interfaces and BUILD_LIBRARY_FOR_DISTRIBUTION
+C|Packaging signing and runtime loading
+E|install_name_tool @rpath and dynamic dependency inspection
+E|codesign verification and hardened runtime|macOS distribution scope
+E|notarization and helper embedding|macOS distribution scope
+E|SwiftPM compute-checksum and immutable binary releases
+D|ArtifactManifest and supported slice validation
+C|Integration testing and release acceptance
+E|swift test Swift Testing and XCTest
+E|xcodebuild test and simulator destinations
+D|NativeABIContractTests and sample consumer builds
+D|ConcurrencySanitizerMatrix and stress fixtures
+D|ReleaseChecklist with dependency licenses and debug symbols

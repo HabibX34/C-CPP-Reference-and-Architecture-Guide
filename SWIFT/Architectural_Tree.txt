@@ -1,0 +1,596 @@
+Swift_Reference_Complete/
+|-- Pillar 01 Core Swift Foundations Memory Runtime and Structured Concurrency
+|   |-- 1.1 Memory Model and Core Language Contracts
+|   |   |-- 1.1.1 Value semantics and type construction
+|   |   |   |-- 1.1.1.01 struct and memberwise initialization
+|   |   |   |-- 1.1.1.02 enum and associated values
+|   |   |   |-- 1.1.1.03 Optional and pattern matching
+|   |   |   `-- 1.1.1.04 closures escaping captures and function values
+|   |   |-- 1.1.2 Storage layout and ABI boundaries
+|   |   |   |-- 1.1.2.01 MemoryLayout<T>.size
+|   |   |   |-- 1.1.2.02 MemoryLayout<T>.stride and alignment
+|   |   |   |-- 1.1.2.03 MemoryLayout<T>.offset(of:)
+|   |   |   |-- 1.1.2.04 withExtendedLifetime(_:_:)
+|   |   |   `-- 1.1.2.05 value semantics versus stack and heap placement
+|   |   |-- 1.1.3 Copy on write and contiguous storage
+|   |   |   |-- 1.1.3.01 Array and ContiguousArray
+|   |   |   |-- 1.1.3.02 Dictionary and Set storage behavior
+|   |   |   |-- 1.1.3.03 String UTF8View and Unicode boundaries
+|   |   |   |-- 1.1.3.04 isKnownUniquelyReferenced(_:)
+|   |   |   |-- 1.1.3.05 ManagedBuffer and ManagedBufferPointer
+|   |   |   `-- 1.1.3.06 CopyOnWriteBuffer and uniqueness checks [design]
+|   |   |-- 1.1.4 Generics existentials and resilience
+|   |   |   |-- 1.1.4.01 protocol associatedtype and generic constraints
+|   |   |   |-- 1.1.4.02 some and any with witness dispatch
+|   |   |   |-- 1.1.4.03 @frozen and library evolution
+|   |   |   `-- 1.1.4.04 @inlinable and @usableFromInline
+|   |   |-- 1.1.5 Ownership exclusivity and errors
+|   |   |   |-- 1.1.5.01 inout and exclusive access enforcement
+|   |   |   |-- 1.1.5.02 borrowing consuming and consume
+|   |   |   |-- 1.1.5.03 Copyable and noncopyable types
+|   |   |   |-- 1.1.5.04 throws typed throws and Result
+|   |   |   `-- 1.1.5.05 defer and deterministic cleanup
+|   |   `-- 1.1.6 Numeric and byte order contracts
+|   |       |-- 1.1.6.01 FixedWidthInteger and overflow reporting
+|   |       |-- 1.1.6.02 bigEndian littleEndian and byteSwapped
+|   |       |-- 1.1.6.03 Float Double and finite value validation
+|   |       `-- 1.1.6.04 checked sizes offsets and integer conversions
+|   |-- 1.2 ARC Internals and Object Lifetimes
+|   |   |-- 1.2.1 Strong ownership and destruction
+|   |   |   |-- 1.2.1.01 class initialization and strong references
+|   |   |   |-- 1.2.1.02 deinit and the final release
+|   |   |   |-- 1.2.1.03 retain cycles across object graphs
+|   |   |   `-- 1.2.1.04 autoreleasepool(invoking:)
+|   |   |-- 1.2.2 Weak and unowned references
+|   |   |   |-- 1.2.2.01 weak references and zeroing behavior
+|   |   |   |-- 1.2.2.02 unowned references and lifetime preconditions
+|   |   |   |-- 1.2.2.03 unowned unsafe and explicit risk boundaries
+|   |   |   `-- 1.2.2.04 closure capture lists and nested task captures
+|   |   |-- 1.2.3 Runtime representation and diagnostics
+|   |   |   |-- 1.2.3.01 heap object headers and metadata pointers
+|   |   |   |-- 1.2.3.02 inline reference counts and side tables
+|   |   |   |-- 1.2.3.03 swift_retain and swift_release implementation study
+|   |   |   |-- 1.2.3.04 weak runtime operations implementation study
+|   |   |   `-- 1.2.3.05 Allocations Leaks and Memory Graph diagnostics
+|   |   `-- 1.2.4 Unmanaged and Core Foundation ownership
+|   |       |-- 1.2.4.01 Unmanaged.passRetained(_:)
+|   |       |-- 1.2.4.02 Unmanaged.passUnretained(_:)
+|   |       |-- 1.2.4.03 takeRetainedValue() and takeUnretainedValue()
+|   |       |-- 1.2.4.04 toOpaque() and fromOpaque(_:)
+|   |       `-- 1.2.4.05 CF ownership annotations and allocator pairing
+|   |-- 1.3 Unsafe Memory Raw Buffers and Lifetime Checked Views
+|   |   |-- 1.3.1 Typed allocation and initialization state
+|   |   |   |-- 1.3.1.01 UnsafePointer<Pointee>
+|   |   |   |-- 1.3.1.02 UnsafeMutablePointer.allocate(capacity:)
+|   |   |   |-- 1.3.1.03 initialize(to:) and initialize(repeating:count:)
+|   |   |   `-- 1.3.1.04 move() deinitialize(count:) and deallocate()
+|   |   |-- 1.3.2 Raw memory and binding
+|   |   |   |-- 1.3.2.01 UnsafeRawPointer and UnsafeMutableRawPointer
+|   |   |   |-- 1.3.2.02 load(as:) and loadUnaligned(as:)
+|   |   |   |-- 1.3.2.03 storeBytes(of:as:) and copyMemory(from:byteCount:)
+|   |   |   |-- 1.3.2.04 bindMemory(to:capacity:) and assumingMemoryBound(to:)
+|   |   |   `-- 1.3.2.05 alignment provenance and initialized memory rules
+|   |   |-- 1.3.3 Buffer views and temporary borrows
+|   |   |   |-- 1.3.3.01 UnsafeBufferPointer and UnsafeMutableBufferPointer
+|   |   |   |-- 1.3.3.02 UnsafeRawBufferPointer and UnsafeMutableRawBufferPointer
+|   |   |   |-- 1.3.3.03 withUnsafePointer(to:_:) and withUnsafeMutablePointer(to:_:)
+|   |   |   |-- 1.3.3.04 withUnsafeBytes(of:_:) and withUnsafeMutableBytes(of:_:)
+|   |   |   `-- 1.3.3.05 withUnsafeTemporaryAllocation(of:capacity:_:)
+|   |   |-- 1.3.4 Foundation bytes and C strings
+|   |   |   |-- 1.3.4.01 Data.withUnsafeBytes(_:)
+|   |   |   |-- 1.3.4.02 Data.withUnsafeMutableBytes(_:)
+|   |   |   |-- 1.3.4.03 String.withCString(_:)
+|   |   |   |-- 1.3.4.04 String(decoding:as:) and validated UTF8 decoding
+|   |   |   `-- 1.3.4.05 pointer escape across await and callback boundaries
+|   |   `-- 1.3.5 Version gated safe memory facilities
+|   |       |-- 1.3.5.01 Span and MutableSpan [Swift 6.2+]
+|   |       |-- 1.3.5.02 RawSpan and MutableRawSpan [Swift 6.2+]
+|   |       |-- 1.3.5.03 InlineArray [Swift 6.2+]
+|   |       |-- 1.3.5.04 nonescapable types and lifetime dependencies [Swift 6.2+]
+|   |       |-- 1.3.5.05 withTemporaryAllocation [Swift 6.4+]
+|   |       |-- 1.3.5.06 Ref and MutableRef borrowed values [Swift 6.4+]
+|   |       |-- 1.3.5.07 UniqueBox and UniqueArray ownership [Swift 6.4+]
+|   |       `-- 1.3.5.08 Iterable and borrowing iteration [Swift 6.4+]
+|   `-- 1.4 Swift 6 Structured Concurrency and Actor Runtime
+|       |-- 1.4.1 Tasks suspension and cancellation
+|       |   |-- 1.4.1.01 async await and suspension records
+|       |   |-- 1.4.1.02 Task.init and Task.detached
+|       |   |-- 1.4.1.03 Task.cancel() isCancelled and checkCancellation()
+|       |   |-- 1.4.1.04 withTaskCancellationHandler(operation:onCancel:)
+|       |   |-- 1.4.1.05 Clock ContinuousClock and Task.sleep(for:)
+|       |   `-- 1.4.1.06 TaskPriority TaskLocal and task inheritance
+|       |-- 1.4.2 Structured child task lifetimes
+|       |   |-- 1.4.2.01 async let and scope exit
+|       |   |-- 1.4.2.02 withTaskGroup(of:returning:body:)
+|       |   |-- 1.4.2.03 withThrowingTaskGroup(of:returning:body:)
+|       |   |-- 1.4.2.04 TaskGroup.addTask next and cancelAll
+|       |   `-- 1.4.2.05 BoundedTaskMap and cooperative work admission [design]
+|       |-- 1.4.3 Actors executors and reentrancy
+|       |   |-- 1.4.3.01 actor isolation and executor jobs
+|       |   |-- 1.4.3.02 actor reentrancy across await
+|       |   |-- 1.4.3.03 @MainActor and MainActor.run
+|       |   |-- 1.4.3.04 nonisolated isolated and isolated parameters
+|       |   |-- 1.4.3.05 SerialExecutor and custom executor requirements
+|       |   `-- 1.4.3.06 ActorTransaction with generation validation [design]
+|       |-- 1.4.4 Sendability and compiler configuration
+|       |   |-- 1.4.4.01 Sendable and @Sendable closures
+|       |   |-- 1.4.4.02 sending and region based isolation
+|       |   |-- 1.4.4.03 @unchecked Sendable audit boundaries
+|       |   |-- 1.4.4.04 @preconcurrency imports and migration diagnostics
+|       |   |-- 1.4.4.05 Swift 6 language mode and complete checking
+|       |   `-- 1.4.4.06 default isolation and @concurrent [Swift 6.2+]
+|       |-- 1.4.5 Continuations and asynchronous sequences
+|       |   |-- 1.4.5.01 withCheckedContinuation(isolation:function:_:)
+|       |   |-- 1.4.5.02 withCheckedThrowingContinuation(isolation:function:_:)
+|       |   |-- 1.4.5.03 AsyncStream and AsyncThrowingStream
+|       |   |-- 1.4.5.04 Continuation.yield finish and onTermination
+|       |   |-- 1.4.5.05 OneShotCompletionGate and cancellation races [design]
+|       |   `-- 1.4.5.06 BoundedEventChannel and overflow policy [design]
+|       `-- 1.4.6 Runtime limits and verification
+|           |-- 1.4.6.01 cooperative thread pool and blocking hazards
+|           |-- 1.4.6.02 Task.yield() and priority inversion diagnostics
+|           |-- 1.4.6.03 withTaskCancellationShield [Swift 6.4+]
+|           |-- 1.4.6.04 asynchronous defer cleanup [Swift 6.4+]
+|           |-- 1.4.6.05 Swift Testing XCTest and deterministic clocks
+|           `-- 1.4.6.06 Thread Sanitizer and actor race diagnostics
+|-- Pillar 02 Native App Architecture and UI Engineering
+|   |-- 2.1 App Scene and Background Lifecycle
+|   |   |-- 2.1.1 Launch construction and dependency ownership
+|   |   |   |-- 2.1.1.01 @main App and Scene
+|   |   |   |-- 2.1.1.02 WindowGroup and scene identity
+|   |   |   |-- 2.1.1.03 UIApplicationDelegateAdaptor [iOS]
+|   |   |   |-- 2.1.1.04 NSApplicationDelegateAdaptor [macOS]
+|   |   |   `-- 2.1.1.05 AppCompositionRoot and launch dependency graph [design]
+|   |   |-- 2.1.2 Scene transitions and restoration
+|   |   |   |-- 2.1.2.01 ScenePhase and scenePhase environment
+|   |   |   |-- 2.1.2.02 task(id:priority:_:) and view cancellation
+|   |   |   |-- 2.1.2.03 onChange(of:initial:_:) and lifecycle ordering
+|   |   |   |-- 2.1.2.04 SceneStorage and per window restoration
+|   |   |   `-- 2.1.2.05 SceneSessionCoordinator and reconnect policy [design]
+|   |   |-- 2.1.3 Background work and suspension
+|   |   |   |-- 2.1.3.01 BGTaskScheduler.register and submit [iOS]
+|   |   |   |-- 2.1.3.02 BGAppRefreshTask and BGProcessingTask [iOS]
+|   |   |   |-- 2.1.3.03 BGTask.expirationHandler and setTaskCompleted [iOS]
+|   |   |   |-- 2.1.3.04 UIApplication.beginBackgroundTask and endBackgroundTask [iOS]
+|   |   |   `-- 2.1.3.05 BGContinuedProcessingTask availability and limits [SDK gated]
+|   |   `-- 2.1.4 Desktop helpers and launch observability
+|   |       |-- 2.1.4.01 SMAppService and login item registration [macOS]
+|   |       |-- 2.1.4.02 Logger and OSSignposter
+|   |       |-- 2.1.4.03 MetricKit launch and resource diagnostics [SDK gated]
+|   |       `-- 2.1.4.04 LaunchPhaseTrace and startup budget [design]
+|   |-- 2.2 Declarative UI State and Observation
+|   |   |-- 2.2.1 Observable model ownership
+|   |   |   |-- 2.2.1.01 @Observable and @ObservationIgnored
+|   |   |   |-- 2.2.1.02 @State and observable reference ownership
+|   |   |   |-- 2.2.1.03 @Bindable and projected bindings
+|   |   |   |-- 2.2.1.04 @Environment and environment(_:)
+|   |   |   `-- 2.2.1.05 Binding get set and transaction
+|   |   |-- 2.2.2 Identity invalidation and transactions
+|   |   |   |-- 2.2.2.01 View.body and dependency tracking
+|   |   |   |-- 2.2.2.02 ForEach id and stable collection identity
+|   |   |   |-- 2.2.2.03 EquatableView and equatable()
+|   |   |   |-- 2.2.2.04 Transaction withAnimation and animation(_:value:)
+|   |   |   `-- 2.2.2.05 RenderState and immutable view snapshots [design]
+|   |   |-- 2.2.3 Actor isolated app state
+|   |   |   |-- 2.2.3.01 MainActorStore and explicit state transitions [design]
+|   |   |   |-- 2.2.3.02 LoadState and cancellation aware requests [design]
+|   |   |   |-- 2.2.3.03 GenerationToken and stale response rejection [design]
+|   |   |   `-- 2.2.3.04 StateReducer and side effect boundaries [design]
+|   |   `-- 2.2.4 Compatibility and state testing
+|   |       |-- 2.2.4.01 ObservableObject @Published and @StateObject
+|   |       |-- 2.2.4.02 @ObservedObject and @EnvironmentObject
+|   |       |-- 2.2.4.03 withObservationTracking(_:onChange:)
+|   |       `-- 2.2.4.04 ObservationContractTests and update counts [design]
+|   |-- 2.3 Modular Architecture Navigation and Deep Links
+|   |   |-- 2.3.1 Package and dependency boundaries
+|   |   |   |-- 2.3.1.01 Domain Application Infrastructure and UI modules [design]
+|   |   |   |-- 2.3.1.02 Repository protocols and dependency injection [design]
+|   |   |   |-- 2.3.1.03 MVVM model lifetime and coordinator ownership [design]
+|   |   |   `-- 2.3.1.04 UseCase and transport independent errors [design]
+|   |   |-- 2.3.2 Typed navigation and presentation
+|   |   |   |-- 2.3.2.01 NavigationStack and NavigationPath
+|   |   |   |-- 2.3.2.02 navigationDestination(for:destination:)
+|   |   |   |-- 2.3.2.03 sheet(item:onDismiss:content:) and presentation identity
+|   |   |   |-- 2.3.2.04 openWindow and desktop scene routing [macOS]
+|   |   |   `-- 2.3.2.05 Route enum and NavigationCoordinator [design]
+|   |   |-- 2.3.3 External routes and authentication redirects
+|   |   |   |-- 2.3.3.01 URLComponents and URLQueryItem
+|   |   |   |-- 2.3.3.02 onOpenURL(perform:)
+|   |   |   |-- 2.3.3.03 NSUserActivity and universal links
+|   |   |   |-- 2.3.3.04 DeepLinkParser and allowlisted routes [design]
+|   |   |   `-- 2.3.3.05 PendingRoute and authenticated navigation [design]
+|   |   `-- 2.3.4 Restoration and architectural tests
+|   |       |-- 2.3.4.01 NavigationPath.CodableRepresentation
+|   |       |-- 2.3.4.02 RouteMigration and restoration versioning [design]
+|   |       |-- 2.3.4.03 NavigationContractTests and malformed URLs [design]
+|   |       `-- 2.3.4.04 ModuleDependencyTests and preview fixtures [design]
+|   |-- 2.4 Rendering Performance Metal and Native View Bridges
+|   |   |-- 2.4.1 SwiftUI rendering surfaces
+|   |   |   |-- 2.4.1.01 Canvas and GraphicsContext
+|   |   |   |-- 2.4.1.02 TimelineView and animation schedules
+|   |   |   |-- 2.4.1.03 drawingGroup and compositingGroup
+|   |   |   `-- 2.4.1.04 DirtyRegionPolicy and update coalescing [design]
+|   |   |-- 2.4.2 Metal rendering ownership
+|   |   |   |-- 2.4.2.01 MTLCreateSystemDefaultDevice()
+|   |   |   |-- 2.4.2.02 MTKView and MTKViewDelegate
+|   |   |   |-- 2.4.2.03 MTLBuffer storage modes and CPU visibility
+|   |   |   |-- 2.4.2.04 MTLCommandQueue and MTLCommandBuffer completion
+|   |   |   `-- 2.4.2.05 FrameResources and bounded frames in flight [design]
+|   |   |-- 2.4.3 UIKit and AppKit integration
+|   |   |   |-- 2.4.3.01 UIViewRepresentable and makeCoordinator() [iOS]
+|   |   |   |-- 2.4.3.02 UIViewControllerRepresentable [iOS]
+|   |   |   |-- 2.4.3.03 NSViewRepresentable [macOS]
+|   |   |   |-- 2.4.3.04 NSViewControllerRepresentable [macOS]
+|   |   |   `-- 2.4.3.05 update dismantle and delegate ownership
+|   |   `-- 2.4.4 Responsiveness and accessibility verification
+|   |       |-- 2.4.4.01 Instruments Time Profiler and animation hitches
+|   |       |-- 2.4.4.02 os_signpost event correlation
+|   |       |-- 2.4.4.03 accessibility labels Dynamic Type and reduced motion
+|   |       `-- 2.4.4.04 RenderPerformanceTests and native bridge teardown [design]
+|   `-- 2.5 Persistence SQLite and Secure Storage
+|       |-- 2.5.1 SwiftData model and context ownership
+|       |   |-- 2.5.1.01 @Model and model identity
+|       |   |-- 2.5.1.02 ModelContainer and ModelConfiguration
+|       |   |-- 2.5.1.03 ModelContext fetch insert delete and save
+|       |   |-- 2.5.1.04 @Query FetchDescriptor and Predicate
+|       |   `-- 2.5.1.05 @ModelActor and background persistence
+|       |-- 2.5.2 SQLite connection and statement lifecycle
+|       |   |-- 2.5.2.01 sqlite3_open_v2 and sqlite3_close_v2
+|       |   |-- 2.5.2.02 sqlite3_prepare_v3 and sqlite3_finalize
+|       |   |-- 2.5.2.03 sqlite3_bind functions and SQLITE_TRANSIENT
+|       |   |-- 2.5.2.04 sqlite3_step and sqlite3_column functions
+|       |   `-- 2.5.2.05 sqlite3_reset and sqlite3_clear_bindings
+|       |-- 2.5.3 Transactions schema and contention
+|       |   |-- 2.5.3.01 sqlite3_exec and transaction boundaries
+|       |   |-- 2.5.3.02 sqlite3_busy_timeout and cancellation
+|       |   |-- 2.5.3.03 WAL journaling checkpointing and durability
+|       |   |-- 2.5.3.04 VersionedSchema and SchemaMigrationPlan
+|       |   `-- 2.5.3.05 MigrationFixtureTests and rollback recovery [design]
+|       |-- 2.5.4 Keychain ownership and access control
+|       |   |-- 2.5.4.01 SecItemAdd and SecItemCopyMatching
+|       |   |-- 2.5.4.02 SecItemUpdate and SecItemDelete
+|       |   |-- 2.5.4.03 kSecAttrAccessible and access groups
+|       |   |-- 2.5.4.04 SecAccessControlCreateWithFlags
+|       |   `-- 2.5.4.05 KeychainTokenStore and typed status errors [design]
+|       `-- 2.5.5 Files and persistent data protection
+|           |-- 2.5.5.01 FileManager container URLs and app groups
+|           |-- 2.5.5.02 Data.write(to:options:) and atomic replacement
+|           |-- 2.5.5.03 file protection classes and backup exclusion
+|           `-- 2.5.5.04 PersistenceContractTests and secret redaction [design]
+|-- Pillar 03 Remote Server Integration and Network Layer Architecture
+|   |-- 3.1 HTTP REST Client Engine and Request Lifecycles
+|   |   |-- 3.1.1 Requests sessions and transfer ownership
+|   |   |   |-- 3.1.1.01 URLRequest headers body and HTTP method
+|   |   |   |-- 3.1.1.02 URLSessionConfiguration default ephemeral and background
+|   |   |   |-- 3.1.1.03 URLSession.data(for:delegate:)
+|   |   |   |-- 3.1.1.04 URLSession.upload(for:from:delegate:)
+|   |   |   `-- 3.1.1.05 URLSession.download(for:delegate:)
+|   |   |-- 3.1.2 Response contracts and caching
+|   |   |   |-- 3.1.2.01 HTTPURLResponse and bounded status handling
+|   |   |   |-- 3.1.2.02 URLCache and cache policy
+|   |   |   |-- 3.1.2.03 URLSessionDelegate redirect and challenge hooks
+|   |   |   |-- 3.1.2.04 URLSessionTaskMetrics and transaction timings
+|   |   |   `-- 3.1.2.05 HTTPClient and typed endpoint definitions [design]
+|   |   |-- 3.1.3 Retries deadlines and cancellation
+|   |   |   |-- 3.1.3.01 RetryPolicy and idempotency classification [design]
+|   |   |   |-- 3.1.3.02 RetryAfterParser and jittered backoff [design]
+|   |   |   |-- 3.1.3.03 RequestBudget and end to end deadlines [design]
+|   |   |   |-- 3.1.3.04 IdempotencyKey and replayable upload bodies [design]
+|   |   |   `-- 3.1.3.05 RateLimiterActor and bounded admission [design]
+|   |   `-- 3.1.4 Deterministic transport verification
+|   |       |-- 3.1.4.01 URLProtocol canInit canonicalRequest startLoading stopLoading
+|   |       |-- 3.1.4.02 URLSessionConfiguration.protocolClasses
+|   |       |-- 3.1.4.03 ScriptedHTTPTransport and virtual clock [design]
+|   |       `-- 3.1.4.04 HTTPContractTests including cancellation and redirects [design]
+|   |-- 3.2 Serialization Codable Protobuf and Binary Payloads
+|   |   |-- 3.2.1 Codable construction and schema errors
+|   |   |   |-- 3.2.1.01 Encodable Decodable and Codable
+|   |   |   |-- 3.2.1.02 CodingKeys and keyed containers
+|   |   |   |-- 3.2.1.03 UnkeyedDecodingContainer and single value containers
+|   |   |   |-- 3.2.1.04 DecodingError and codingPath
+|   |   |   `-- 3.2.1.05 JSONEncoder and JSONDecoder strategies
+|   |   |-- 3.2.2 Wire compatibility and resource budgets
+|   |   |   |-- 3.2.2.01 VersionedEnvelope and unknown field policy [design]
+|   |   |   |-- 3.2.2.02 BoundedDecoder and nesting limits [design]
+|   |   |   |-- 3.2.2.03 NumericWireContract and integer precision [design]
+|   |   |   `-- 3.2.2.04 DateWireContract and canonical timestamp handling [design]
+|   |   |-- 3.2.3 Protocol Buffers and generated messages
+|   |   |   |-- 3.2.3.01 SwiftProtobuf.Message
+|   |   |   |-- 3.2.3.02 serializedData() and init(serializedBytes:)
+|   |   |   |-- 3.2.3.03 proto field numbers wire types and varints
+|   |   |   |-- 3.2.3.04 oneof unknown fields and schema evolution
+|   |   |   `-- 3.2.3.05 ProtobufRoundTripTests and golden vectors [design]
+|   |   `-- 3.2.4 Binary encoding without layout assumptions
+|   |       |-- 3.2.4.01 ByteCursor and checked range arithmetic [design]
+|   |       |-- 3.2.4.02 BigEndianCodec and unaligned fields [design]
+|   |       |-- 3.2.4.03 UTF8FieldValidator and bounded strings [design]
+|   |       `-- 3.2.4.04 BinaryGoldenTests and cross language fixtures [design]
+|   |-- 3.3 WebSockets SSE and gRPC Streaming
+|   |   |-- 3.3.1 WebSocket task lifecycle
+|   |   |   |-- 3.3.1.01 URLSession.webSocketTask(with:)
+|   |   |   |-- 3.3.1.02 URLSessionWebSocketTask.Message
+|   |   |   |-- 3.3.1.03 URLSessionWebSocketTask.send and receive
+|   |   |   |-- 3.3.1.04 sendPing(pongReceiveHandler:)
+|   |   |   `-- 3.3.1.05 cancel(with:reason:) and close codes
+|   |   |-- 3.3.2 Server sent event framing
+|   |   |   |-- 3.3.2.01 URLSession.bytes(for:delegate:)
+|   |   |   |-- 3.3.2.02 URLSession.AsyncBytes and lines
+|   |   |   |-- 3.3.2.03 SSEDecoder with incremental UTF8 framing [design]
+|   |   |   |-- 3.3.2.04 SSEReconnectState and Last Event ID [design]
+|   |   |   `-- 3.3.2.05 SSEFramingTests with every byte split [design]
+|   |   |-- 3.3.3 gRPC Swift transport and generated clients
+|   |   |   |-- 3.3.3.01 GRPCClient and connection lifecycle [Package pinned]
+|   |   |   |-- 3.3.3.02 HTTP2ClientTransport.Posix [Package pinned]
+|   |   |   |-- 3.3.3.03 SwiftProtobuf generated RPC messages [Package pinned]
+|   |   |   |-- 3.3.3.04 RPCError status metadata and deadlines [Package pinned]
+|   |   |   `-- 3.3.3.05 GRPCStreamingAdapter and cancellation propagation [design]
+|   |   `-- 3.3.4 Application stream ownership
+|   |       |-- 3.3.4.01 TransportHub actor and reconnect state [design]
+|   |       |-- 3.3.4.02 NWPathMonitor and path update limitations
+|   |       |-- 3.3.4.03 StreamBudget and bounded buffering [design]
+|   |       |-- 3.3.4.04 StreamSubscription and deterministic termination [design]
+|   |       `-- 3.3.4.05 StreamContractTests and slow consumer behavior [design]
+|   `-- 3.4 TLS Transport Security and Authentication
+|       |-- 3.4.1 System trust and optional pinning
+|       |   |-- 3.4.1.01 URLSessionDelegate authentication challenges
+|       |   |-- 3.4.1.02 SecTrustEvaluateWithError
+|       |   |-- 3.4.1.03 SecCertificateCopyData and SecKeyCopyExternalRepresentation
+|       |   |-- 3.4.1.04 PinSet and key rotation overlap [design]
+|       |   `-- 3.4.1.05 TrustEvaluationTests and expiry fixtures [design]
+|       |-- 3.4.2 App Transport Security and local exceptions
+|       |   |-- 3.4.2.01 NSAppTransportSecurity configuration
+|       |   |-- 3.4.2.02 NSAllowsLocalNetworking and scoped exceptions
+|       |   |-- 3.4.2.03 Network.framework NWProtocolTLS.Options
+|       |   `-- 3.4.2.04 TLS hostname validation and trust failure propagation
+|       |-- 3.4.3 OAuth login and token refresh
+|       |   |-- 3.4.3.01 ASWebAuthenticationSession and callback handling
+|       |   |-- 3.4.3.02 PKCEGenerator and state nonce validation [design]
+|       |   |-- 3.4.3.03 SecRandomCopyBytes and bounded random material
+|       |   |-- 3.4.3.04 CryptoKit.SHA256 and PKCE challenge encoding
+|       |   |-- 3.4.3.05 TokenRefreshActor and single flight refresh [design]
+|       |   |-- 3.4.3.06 AuthenticatedClient and one retry after refresh [design]
+|       |   `-- 3.4.3.07 CredentialStore and refresh token lifecycle [design]
+|       `-- 3.4.4 JWT boundaries and diagnostics
+|           |-- 3.4.4.01 JWTClaims and untrusted decoding boundaries [design]
+|           |-- 3.4.4.02 ServerValidationContract for signature issuer audience and expiry
+|           |   [design]
+|           |-- 3.4.4.03 AuthFailureClassifier and logout transitions [design]
+|           |-- 3.4.4.04 NetworkLogRedactor and private diagnostics [design]
+|           `-- 3.4.4.05 AuthenticationRaceTests and refresh cancellation [design]
+|-- Pillar 04 Local C and C++ Servers IPC and Loopback Networking
+|   |-- 4.1 Local C and C++ Microserver Design
+|   |   |-- 4.1.1 Socket construction and loopback binding
+|   |   |   |-- 4.1.1.01 socket bind listen and getsockname
+|   |   |   |-- 4.1.1.02 sockaddr_in and explicit 127.0.0.1 binding
+|   |   |   |-- 4.1.1.03 accept and descriptor ownership
+|   |   |   |-- 4.1.1.04 fcntl O_NONBLOCK and FD_CLOEXEC
+|   |   |   `-- 4.1.1.05 setsockopt SO_NOSIGPIPE and MSG_NOSIGNAL [Platform gated]
+|   |   |-- 4.1.2 Kernel readiness and bounded connection state
+|   |   |   |-- 4.1.2.01 kqueue and kevent [Darwin]
+|   |   |   |-- 4.1.2.02 epoll_create1 epoll_ctl and epoll_wait [Linux backend only]
+|   |   |   |-- 4.1.2.03 recv send short transfers EINTR and EAGAIN
+|   |   |   |-- 4.1.2.04 ConnectionTable and per connection budgets [design]
+|   |   |   `-- 4.1.2.05 GracefulShutdown and listener retirement [design]
+|   |   |-- 4.1.3 HTTP parsing and WebSocket upgrade
+|   |   |   |-- 4.1.3.01 HTTP1Parser and bounded header scanning [design]
+|   |   |   |-- 4.1.3.02 ContentLengthPolicy and transfer encoding validation [design]
+|   |   |   |-- 4.1.3.03 HTTPRouter and framed response writer [design]
+|   |   |   |-- 4.1.3.04 WebSocketHandshake and RFC 6455 masking [design]
+|   |   |   `-- 4.1.3.05 WebSocketFrameDecoder and control frame rules [design]
+|   |   `-- 4.1.4 Discovery authorization and Swift access
+|   |       |-- 4.1.4.01 NWConnection NWEndpoint and NWParameters
+|   |       |-- 4.1.4.02 NWConnection.start(queue:) and cancel()
+|   |       |-- 4.1.4.03 NWConnection.send(content:completion:)
+|   |       |-- 4.1.4.04 NWConnection.receive minimum and maximum lengths
+|   |       |-- 4.1.4.05 NWListener lifecycle and listener states
+|   |       |-- 4.1.4.06 LaunchCapability and authenticated loopback requests [design]
+|   |       |-- 4.1.4.07 ReadinessHandshake and ephemeral port discovery [design]
+|   |       `-- 4.1.4.08 LocalServerIntegrationTests and slow clients [design]
+|   |-- 4.2 Unix Sockets FIFOs Shared Memory and XPC
+|   |   |-- 4.2.1 Unix domain socket endpoints
+|   |   |   |-- 4.2.1.01 AF_UNIX sockaddr_un and socketpair
+|   |   |   |-- 4.2.1.02 Darwin sun_len and pathname limits
+|   |   |   |-- 4.2.1.03 chmod umask and endpoint cleanup
+|   |   |   |-- 4.2.1.04 getpeereid and peer credential validation [Darwin]
+|   |   |   `-- 4.2.1.05 UnixSocketTransport and app group placement [design]
+|   |   |-- 4.2.2 Named pipes and FIFO semantics
+|   |   |   |-- 4.2.2.01 mkfifo and open O_NONBLOCK
+|   |   |   |-- 4.2.2.02 FIFO reader writer ordering and EOF
+|   |   |   |-- 4.2.2.03 poll and DispatchSource read readiness
+|   |   |   |-- 4.2.2.04 SIGPIPE policy and broken peer handling
+|   |   |   `-- 4.2.2.05 FIFOTransport and owned path removal [design]
+|   |   |-- 4.2.3 Shared memory mapping lifecycle
+|   |   |   |-- 4.2.3.01 shm_open ftruncate and descriptor ownership
+|   |   |   |-- 4.2.3.02 mmap protections flags and MAP_FAILED
+|   |   |   |-- 4.2.3.03 munmap close and shm_unlink
+|   |   |   |-- 4.2.3.04 SharedMemoryHeader and cross process layout [design]
+|   |   |   `-- 4.2.3.05 SharedMemorySyncContract and capability probing [design]
+|   |   `-- 4.2.4 App sandbox and supported service boundaries
+|   |       |-- 4.2.4.01 app group containers and entitlement checks
+|   |       |-- 4.2.4.02 NSXPCConnection NSXPCInterface and exported objects [macOS service
+|   |       |   design]
+|   |       |-- 4.2.4.03 XPC interruption invalidation and allowed classes [macOS service
+|   |       |   design]
+|   |       |-- 4.2.4.04 IPCTransportSelector and iOS capability limits [design]
+|   |       `-- 4.2.4.05 IPCLifecycleTests and suspended peer recovery [design]
+|   |-- 4.3 Subprocess Lifecycle and Native Binary Supervision
+|   |   |-- 4.3.1 Foundation process construction
+|   |   |   |-- 4.3.1.01 Process executableURL and arguments [macOS chapter scope]
+|   |   |   |-- 4.3.1.02 Process environment and currentDirectoryURL [macOS chapter scope]
+|   |   |   |-- 4.3.1.03 Process.run() and launch errors [macOS chapter scope]
+|   |   |   |-- 4.3.1.04 Bundle executable location and embedded helper lookup [macOS]
+|   |   |   `-- 4.3.1.05 sandbox inheritance and helper entitlements [macOS]
+|   |   |-- 4.3.2 Termination supervision and cancellation
+|   |   |   |-- 4.3.2.01 Process.terminationHandler [macOS chapter scope]
+|   |   |   |-- 4.3.2.02 terminationStatus and terminationReason [macOS chapter scope]
+|   |   |   |-- 4.3.2.03 interrupt terminate and escalation policy [macOS chapter scope]
+|   |   |   |-- 4.3.2.04 waitpid kill and process groups [POSIX host gated]
+|   |   |   `-- 4.3.2.05 ProcessSupervisor and exactly one terminal result [design]
+|   |   |-- 4.3.3 Readiness and application ownership
+|   |   |   |-- 4.3.3.01 BackendLaunchSpec and explicit argument vectors [design]
+|   |   |   |-- 4.3.3.02 BackendReadinessProbe and startup timeout [design]
+|   |   |   |-- 4.3.3.03 BackendLease and app termination cleanup [design]
+|   |   |   |-- 4.3.3.04 BackendRestartPolicy and crash loop limits [design]
+|   |   |   `-- 4.3.3.05 iOS EmbeddedBackend alternative to child processes [design]
+|   |   `-- 4.3.4 Alternative process APIs and verification
+|   |       |-- 4.3.4.01 posix_spawn and posix_spawn_file_actions [macOS backend scope]
+|   |       |-- 4.3.4.02 Subprocess.run and bounded output [Optional package pinned]
+|   |       |-- 4.3.4.03 code signing validation and executable provenance [macOS]
+|   |       `-- 4.3.4.04 ProcessFixtureTests for launch exit cancel and crash [design]
+|   |-- 4.4 Standard Stream Redirection and Asynchronous Readers
+|   |   |-- 4.4.1 Pipe and file handle ownership
+|   |   |   |-- 4.4.1.01 Pipe fileHandleForReading and fileHandleForWriting
+|   |   |   |-- 4.4.1.02 Process standardInput standardOutput and standardError [macOS chapter
+|   |   |   |   scope]
+|   |   |   |-- 4.4.1.03 FileHandle.readabilityHandler
+|   |   |   |-- 4.4.1.04 FileHandle.read(upToCount:) and write(contentsOf:)
+|   |   |   `-- 4.4.1.05 FileHandle.close() and half close semantics
+|   |   |-- 4.4.2 Nonblocking native reads
+|   |   |   |-- 4.4.2.01 read write and bounded retry loops
+|   |   |   |-- 4.4.2.02 DispatchSource.makeReadSource
+|   |   |   |-- 4.4.2.03 DispatchSource cancellation and descriptor close ordering
+|   |   |   |-- 4.4.2.04 AsyncPipeReader and serialized descriptor ownership [design]
+|   |   |   `-- 4.4.2.05 AsyncStdinWriter and high water limits [design]
+|   |   |-- 4.4.3 Stream decoding and flow control
+|   |   |   |-- 4.4.3.01 IncrementalUTF8Decoder and split code points [design]
+|   |   |   |-- 4.4.3.02 LineFramer and binary safe capture [design]
+|   |   |   |-- 4.4.3.03 OutputCapture and independent stdout stderr budgets [design]
+|   |   |   |-- 4.4.3.04 StreamBackpressure and cancellation aware drain [design]
+|   |   |   `-- 4.4.3.05 ExitAndEOFJoin and independent completion races [design]
+|   |   `-- 4.4.4 Deadlock and lifecycle verification
+|   |       |-- 4.4.4.01 DualPipeFloodFixture and concurrent drains [design]
+|   |       |-- 4.4.4.02 ChildWaitAdapter and blocking isolation [design]
+|   |       |-- 4.4.4.03 PipeCancellationTests and late callbacks [design]
+|   |       `-- 4.4.4.04 PipeMetrics and buffer accounting [design]
+|   `-- 4.5 Binary Framing Ring Buffers and Real Time UI Streams
+|       |-- 4.5.1 Protocol envelope and size validation
+|       |   |-- 4.5.1.01 FrameHeader with version kind length and sequence [design]
+|       |   |-- 4.5.1.02 LengthPrefixCodec and maximum payload budget [design]
+|       |   |-- 4.5.1.03 FrameDecoder and partial prefix state [design]
+|       |   |-- 4.5.1.04 ChecksumPolicy versus authenticated integrity [design]
+|       |   `-- 4.5.1.05 ProtocolNegotiation and incompatible version errors [design]
+|       |-- 4.5.2 Ring buffer storage and synchronization
+|       |   |-- 4.5.2.01 ByteRingBuffer and wraparound segments [design]
+|       |   |-- 4.5.2.02 SPSCRing and acquire release publication [design]
+|       |   |-- 4.5.2.03 CrossProcessAtomicABI and supported platform assumptions [design]
+|       |   |-- 4.5.2.04 RingBackpressure and producer admission [design]
+|       |   `-- 4.5.2.05 RingModelTests and overflow boundaries [design]
+|       |-- 4.5.3 Swift decoding and UI delivery
+|       |   |-- 4.5.3.01 BorrowedFrame and retained storage lifetime [design]
+|       |   |-- 4.5.3.02 BinaryEventDecoder and alignment independent loads [design]
+|       |   |-- 4.5.3.03 UIEventCoalescer on MainActor [design]
+|       |   |-- 4.5.3.04 FrameDropPolicy and newest state semantics [design]
+|       |   `-- 4.5.3.05 StreamTimeline and presentation age [design]
+|       `-- 4.5.4 Latency measurement and malformed inputs
+|           |-- 4.5.4.01 ContinuousClock and monotonic latency intervals
+|           |-- 4.5.4.02 LatencyHistogram and p50 p95 p99 [design]
+|           |-- 4.5.4.03 FramingFuzzHarness and bounded allocation checks [design]
+|           |-- 4.5.4.04 CrossLanguageWireTests and golden byte fixtures [design]
+|           `-- 4.5.4.05 ShutdownDrainTests and incomplete final frames [design]
+`-- Pillar 05 Direct Swift C and C++ Interoperability and Native Bridges
+    |-- 5.1 C ABI Imports Opaque Handles and Ownership
+    |   |-- 5.1.1 Exported C contract
+    |   |   |-- 5.1.1.01 extern "C" and C17 public headers
+    |   |   |-- 5.1.1.02 stdint size_t nullability and fixed width ABI fields
+    |   |   |-- 5.1.1.03 C enums status codes and bounded error buffers
+    |   |   |-- 5.1.1.04 C allocator and deallocator pairs
+    |   |   `-- 5.1.1.05 NativeApiV1 size and version negotiation [design]
+    |   |-- 5.1.2 Clang imports and module boundaries
+    |   |   |-- 5.1.2.01 bridging headers and import visibility
+    |   |   |-- 5.1.2.02 module.modulemap and umbrella headers
+    |   |   |-- 5.1.2.03 Clang module name and header search paths
+    |   |   |-- 5.1.2.04 OpaquePointer and imported incomplete structs
+    |   |   `-- 5.1.2.05 UnsafeMutableRawPointer user contexts
+    |   |-- 5.1.3 Swift wrappers around native ownership
+    |   |   |-- 5.1.3.01 NativeHandle create retain release and close [design]
+    |   |   |-- 5.1.3.02 NativeOwnedBytes and copied result ownership [design]
+    |   |   |-- 5.1.3.03 withCString and pointer plus count arguments
+    |   |   |-- 5.1.3.04 Data(bytes:count:) and explicit byte copying
+    |   |   `-- 5.1.3.05 NativeStatusError and errno translation [design]
+    |   `-- 5.1.4 Swift exports and ABI verification
+    |       |-- 5.1.4.01 @c and generated C declarations [Swift 6.4+]
+    |       |-- 5.1.4.02 @implementation and header defined exports [Swift 6.4+]
+    |       |-- 5.1.4.03 @_cdecl compatibility surface and underscored API limits
+    |       |-- 5.1.4.04 symbol visibility nm and exported symbol lists
+    |       `-- 5.1.4.05 CABISmokeTests and no exception crossing [design]
+    |-- 5.2 Native Swift and C++20 Interoperability
+    |   |-- 5.2.1 Interop compiler and import configuration
+    |   |   |-- 5.2.1.01 -cxx-interoperability-mode=default
+    |   |   |-- 5.2.1.02 SwiftSetting.interoperabilityMode(.Cxx)
+    |   |   |-- 5.2.1.03 cxxLanguageStandard and -Xcc -std=c++20
+    |   |   |-- 5.2.1.04 Clang modules versus C++20 named modules
+    |   |   `-- 5.2.1.05 CxxStdlib and consistent standard library selection
+    |   |-- 5.2.2 C++ values and container ownership
+    |   |   |-- 5.2.2.01 imported class constructors destructors and value semantics
+    |   |   |-- 5.2.2.02 copy move and returned value lifetime rules
+    |   |   |-- 5.2.2.03 std::string and explicit Swift String conversion
+    |   |   |-- 5.2.2.04 std::vector and mutation invalidation
+    |   |   `-- 5.2.2.05 container iteration and hidden deep copy diagnostics
+    |   |-- 5.2.3 Borrowed references and shared native objects
+    |   |   |-- 5.2.3.01 const references and lifetime annotations
+    |   |   |-- 5.2.3.02 swift bridging annotations and imported reference types
+    |   |   |-- 5.2.3.03 std::span and Swift Span bridging [Swift 6.4+]
+    |   |   |-- 5.2.3.04 NativeSharedOwner and retain release adapters [design]
+    |   |   `-- 5.2.3.05 BorrowedViewAudit and owner lifetime tests [design]
+    |   `-- 5.2.4 Errors reverse interop and versioning
+    |       |-- 5.2.4.01 C++ exceptions and explicit noexcept bridge boundaries
+    |       |-- 5.2.4.02 generated Swift C++ header and exportable type constraints
+    |       |-- 5.2.4.03 -emit-clang-header-path and header include order
+    |       |-- 5.2.4.04 SwiftPM reverse interop constraints and Xcode alternatives
+    |       `-- 5.2.4.05 CxxInteropMatrixTests and ABI compatibility fixtures [design]
+    |-- 5.3 Native Callbacks Worker Threads and Swift Async Bridges
+    |   |-- 5.3.1 C callbacks and context ownership
+    |   |   |-- 5.3.1.01 @convention(c) and noncapturing function pointers
+    |   |   |-- 5.3.1.02 Unmanaged callback context handoff
+    |   |   |-- 5.3.1.03 CallbackRegistration and unregister ordering [design]
+    |   |   |-- 5.3.1.04 CallbackToken generation and stale callback rejection [design]
+    |   |   `-- 5.3.1.05 NativeWorker ownership and deterministic join [design]
+    |   |-- 5.3.2 Exactly once continuation completion
+    |   |   |-- 5.3.2.01 withCheckedThrowingContinuation at native boundaries
+    |   |   |-- 5.3.2.02 ContinuationGate with cancellation arbitration [design]
+    |   |   |-- 5.3.2.03 ImmediateCompletionFixture and synchronous callback races [design]
+    |   |   |-- 5.3.2.04 CancellationBeforeRegistrationFixture [design]
+    |   |   `-- 5.3.2.05 NativeErrorMapping and asynchronous completion [design]
+    |   |-- 5.3.3 Streaming callbacks and actor hops
+    |   |   |-- 5.3.3.01 AsyncThrowingStream.Continuation bufferingPolicy
+    |   |   |-- 5.3.3.02 yield result finish and onTermination
+    |   |   |-- 5.3.3.03 NativeStreamAdapter and callback thread isolation [design]
+    |   |   |-- 5.3.3.04 MainActorEventSink and UI ownership [design]
+    |   |   `-- 5.3.3.05 BoundedCallbackQueue and dropped event metrics [design]
+    |   `-- 5.3.4 Teardown ordering and verification
+    |       |-- 5.3.4.01 CallbackQuiescence and no callbacks after release [design]
+    |       |-- 5.3.4.02 WorkerShutdown without callback lock inversion [design]
+    |       |-- 5.3.4.03 CallbackRaceTests and repeated cancellation [design]
+    |       |-- 5.3.4.04 Address Sanitizer and Thread Sanitizer boundary checks
+    |       `-- 5.3.4.05 Sendable audit for native handles and context boxes
+    `-- 5.4 Swift Package Manager CMake and XCFramework Distribution
+        |-- 5.4.1 Source package and mixed language targets
+        |   |-- 5.4.1.01 Package.swift and swift tools version
+        |   |-- 5.4.1.02 Swift C and C++ target separation
+        |   |-- 5.4.1.03 publicHeadersPath cSettings cxxSettings and linkerSettings
+        |   |-- 5.4.1.04 cLanguageStandard .c17 and cxxLanguageStandard .cxx20
+        |   `-- 5.4.1.05 binaryTarget and artifact checksums
+        |-- 5.4.2 CMake and compiler contract
+        |   |-- 5.4.2.01 CMAKE_OSX_SYSROOT and platform SDK selection
+        |   |-- 5.4.2.02 CMAKE_OSX_ARCHITECTURES and deployment targets
+        |   |-- 5.4.2.03 CMakePresets and reproducible native configurations
+        |   |-- 5.4.2.04 visibility compile definitions and transitive linkage
+        |   `-- 5.4.2.05 NativeBuildManifest and toolchain provenance [design]
+        |-- 5.4.3 Apple archives and platform variants
+        |   |-- 5.4.3.01 xcodebuild archive and generic destinations
+        |   |-- 5.4.3.02 xcodebuild -create-xcframework
+        |   |-- 5.4.3.03 device simulator and macOS variant separation
+        |   |-- 5.4.3.04 lipo within one platform variant
+        |   `-- 5.4.3.05 dSYM module interfaces and BUILD_LIBRARY_FOR_DISTRIBUTION
+        |-- 5.4.4 Packaging signing and runtime loading
+        |   |-- 5.4.4.01 install_name_tool @rpath and dynamic dependency inspection
+        |   |-- 5.4.4.02 codesign verification and hardened runtime [macOS distribution scope]
+        |   |-- 5.4.4.03 notarization and helper embedding [macOS distribution scope]
+        |   |-- 5.4.4.04 SwiftPM compute-checksum and immutable binary releases
+        |   `-- 5.4.4.05 ArtifactManifest and supported slice validation [design]
+        `-- 5.4.5 Integration testing and release acceptance
+            |-- 5.4.5.01 swift test Swift Testing and XCTest
+            |-- 5.4.5.02 xcodebuild test and simulator destinations
+            |-- 5.4.5.03 NativeABIContractTests and sample consumer builds [design]
+            |-- 5.4.5.04 ConcurrencySanitizerMatrix and stress fixtures [design]
+            `-- 5.4.5.05 ReleaseChecklist with dependency licenses and debug symbols [design]

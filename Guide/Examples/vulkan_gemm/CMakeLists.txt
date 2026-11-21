@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(reference_vulkan LANGUAGES CXX)
+find_package(Vulkan REQUIRED)
+add_executable(vulkan_gemm main.cpp)
+target_compile_features(vulkan_gemm PRIVATE cxx_std_20)
+target_link_libraries(vulkan_gemm PRIVATE Vulkan::Vulkan)

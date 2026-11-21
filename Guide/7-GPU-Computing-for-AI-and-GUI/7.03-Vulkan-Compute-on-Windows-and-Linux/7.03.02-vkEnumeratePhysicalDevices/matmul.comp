@@ -1,0 +1,12 @@
+#version 450
+layout(local_size_x=8, local_size_y=8) in;
+layout(set=0, binding=0, std430) buffer Matrices { float x[]; };
+layout(push_constant) uniform Shape { uint m; uint k; uint n; } s;
+void main() {
+    uint row=gl_GlobalInvocationID.y, col=gl_GlobalInvocationID.x;
+    if (row>=s.m || col>=s.n) return;
+    uint b=s.m*s.k, c=b+s.k*s.n;
+    float sum=0.0;
+    for (uint i=0;i<s.k;++i) sum+=x[row*s.k+i]*x[b+i*s.n+col];
+    x[c+row*s.n+col]=sum;
+}
