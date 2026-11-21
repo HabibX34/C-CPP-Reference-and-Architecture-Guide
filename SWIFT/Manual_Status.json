@@ -1,7 +1,7 @@
 {
-  "edition": "master-index",
-  "revision": "0.1",
-  "date": "2026-11-17",
+  "edition": "complete-reference",
+  "revision": "1.0",
+  "date": "2026-11-21",
   "index_complete": true,
   "counts": {
     "pillars": 5,
@@ -10,10 +10,15 @@
     "reference_entries": 469
   },
   "implementation_status": {
-    "pillar_01": "awaiting_explicit_generation_command",
-    "pillar_02": "awaiting_explicit_generation_command",
-    "pillar_03": "awaiting_explicit_generation_command",
-    "pillar_04": "awaiting_explicit_generation_command",
-    "pillar_05": "awaiting_explicit_generation_command"
-  }
+    "pillar_01": "generated",
+    "pillar_02": "generated",
+    "pillar_03": "generated",
+    "pillar_04": "generated",
+    "pillar_05": "generated"
+  },
+  "platform_validation": {
+    "linux_native": "passed",
+    "swift_apple": "not_run_compiler_sdk_unavailable"
+  },
+  "source_files": 45
 }

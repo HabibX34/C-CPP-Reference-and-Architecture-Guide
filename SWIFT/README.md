@@ -1,30 +1,21 @@
-# Swift systems architecture reference
+# Swift systems architecture complete reference
 
-The master index is complete: **5 pillars, 22 sections, 95 category clusters and 469 reference entries**.
+All five pillars are expanded: **22 sections, 95 category clusters and 469 reference entries** under the original stable IDs.
 
-- [Swift_Reference_Complete.docx](Swift_Reference_Complete.docx) is the canonical Word manual, currently the master-index edition.
-- [Master_Index.md](Master_Index.md) is the complete GitHub-readable index.
-- [Architectural_Tree.txt](Architectural_Tree.txt) contains the full ASCII tree.
-- [Manual_Status.json](Manual_Status.json) records scope and chapter-generation status.
-- [Sources.md](Sources.md) lists the primary sources for platform and version boundaries.
+- [Swift_Reference_Complete.docx](Swift_Reference_Complete.docx) contains the complete reference, master TOC, ASCII tree, specification tables and full source listings.
+- [Master_Index.md](Master_Index.md) links every node to its nested Reference folder.
+- [Examples](Examples/README.md) documents build/run commands and complete Swift/C17/C++20 projects.
+- [Sources](Sources.md) records primary documentation and pinned runtime/package studies.
+- [Validation report](Validation_Report.json) distinguishes executed native checks from platform checks requiring Swift/Apple SDKs.
 
-The Word file has four native heading levels, TOC 1–4 styles, clickable bookmarks, dot leaders and PAGEREF fields. Use **Update Table → Update entire table** after expanding a pillar. Calibri prose, Courier New tree/code styles and a navy/slate palette define the manual's visual system.
-
-## Sequential generation
-
-The next command is `Generate Pillar 01`. A narrower continuation can be requested with `Continue to Pillar 03.2`. Only the selected scope is expanded. No Swift app, native server or FFI implementation has been generated or claimed as validated in this edition.
-
-Every later reference entry will include its exact declaration, module/header, availability, mechanical runtime explanation, ownership and errors, complete compilable source files, build commands, expected output and meaningful verification. IDs remain stable across the document and source catalog.
-
-## Rebuild and inspect
-
-Use Python 3 with python-docx:
+The Word file preserves Heading 1–4, TOC 1–4, clickable bookmarks, dot leaders and populated PAGEREF fields. Use **Update Table → Update entire table** after edits. Complete source files are printed once per implementation and linked from related entries.
 
 ```sh
+python SWIFT/Scripts/check_examples.py
 python SWIFT/Scripts/build_manual.py
 python SWIFT/Scripts/verify_manual.py
+# On a supported Apple host
+sh SWIFT/CI/validate_apple.sh
 ```
 
-Rebuilds reuse `ManualSources/page-map.json` when present. Pass `--page-map PATH` to use a map produced from a newer layout. Word can always refresh the native fields. Page image rendering is a separate required publishing check.
-
-Foundation.Process recipes target macOS, while native iOS designs use embedded backends or supported services. Newer Swift 6.2/6.4 features, package APIs and Linux-only backend variants are labeled in the index and receive explicit compiler/SDK/host requirements when implemented.
+Native Linux execution passed the recorded C17/C++20 checks. Swift and Apple SDK execution was not run in the authoring host, where those toolchains are absent. The Apple validation script builds the source packages and app targets and runs their deterministic fixtures; hardware GPU, device protection and distribution signing remain target-host checks.

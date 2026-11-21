@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "check": "server C++20 compile",
+      "status": "passed",
+      "output": ""
+    },
+    {
+      "check": "loopback HTTP/WebSocket wire contracts",
+      "status": "passed",
+      "cases": [
+        "auth",
+        "fragmented headers",
+        "duplicate length",
+        "transfer encoding",
+        "origin",
+        "RFC handshake",
+        "ping",
+        "fragmented UTF8",
+        "control interleave",
+        "canonical lengths",
+        "binary echo",
+        "close",
+        "mask rejection",
+        "invalid UTF8",
+        "oversize"
+      ]
+    },
+    {
+      "check": "ring C++20 compile",
+      "status": "passed",
+      "output": ""
+    },
+    {
+      "check": "ring ordering",
+      "status": "passed",
+      "output": "200000 ordered transfers passed"
+    },
+    {
+      "check": "IPC C17 compile",
+      "status": "passed",
+      "output": ""
+    },
+    {
+      "check": "IPC lifecycle",
+      "status": "passed",
+      "output": "socketpair FIFO and shared-memory ownership passed"
+    },
+    {
+      "check": "public header C17 consumer",
+      "status": "passed",
+      "output": ""
+    },
+    {
+      "check": "C ABI C++20 link",
+      "status": "passed",
+      "output": ""
+    },
+    {
+      "check": "C ABI ownership/errors",
+      "status": "passed",
+      "output": "C17 ABI version ownership and error contracts passed"
+    },
+    {
+      "check": "worker C++20 compile",
+      "status": "passed",
+      "output": ""
+    },
+    {
+      "check": "worker quiescence",
+      "status": "passed",
+      "output": "callback quiescence and exactly one terminal event passed"
+    },
+    {
+      "check": "C++ interop header compile",
+      "status": "passed",
+      "output": ""
+    },
+    {
+      "check": "Swift/Apple execution",
+      "status": "not_run",
+      "reason": "Swift compiler and Apple SDK are not installed in this Linux execution host"
+    }
+  ],
+  "native_failures": 0,
+  "host": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "cxx": "c++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "sanitizer": null,
+  "leak_detection": "not_enabled"
+}
